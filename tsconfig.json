@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "types": [
+      "node",
+      "better-sqlite3",
+      "sql.js"
+    ],
+    "paths": {
+      "vuex": ["./node_modules/vuex/types"] 
+    }
+  }
+}

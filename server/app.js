@@ -117,6 +117,7 @@ app.post('/api/auth/login', function (req, res, _next) {
         response.status = 401
         response.message = "Login Failed"
         response.data.errors.general = "用户名或密码不正确!"
+        res.status(401).json(response)
       }
     } catch (error) {
       logging.warning(error)

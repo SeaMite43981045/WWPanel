@@ -58,7 +58,7 @@ export default class Util {
             return result.count > 0
         } catch (error) {
             logging.warning('Failed to check the username! (' + error + '}')
-            return true
+            return false
         }
     }
 
@@ -74,13 +74,12 @@ export default class Util {
         }
     }
 
-    addUser(username, password, group) {
+    addUser(username, password) {
         try {
             const hash = bcrypt.hashSync(password, SALT_ROUNDS)
             
-            // 简化用户组逻辑：如果数据库为空则设为管理员(1)
             const userCount = db.prepare(`SELECT COUNT(*) as count FROM users`).get().count
-            const finalGroup = userCount === 0 ? 1 : group
+            const finalGroup = userCount === 0 ? 3 : 1
             
             db.prepare(`INSERT INTO users (username, password, "group") VALUES (?, ?, ?)`)
               .run(username, hash, finalGroup)

@@ -1,11 +1,9 @@
-import moment from 'moment'
-import chalk from 'chalk'
+import moment from 'moment';
+import chalk from 'chalk';
 
-let listenedLevel = 1
+let listenedLevel = 1;
 
 export default class Logging {
-    _time = moment()
-    _formatted = this._time.format("HH:mm:ss")
 
     logLevel = {
         debug: 0,
@@ -14,39 +12,54 @@ export default class Logging {
         error: 3,
         fatal: 4,
         off: 5
-    }
+    };
 
     setListenedLevel(level) {
-        listenedLevel = level
+        listenedLevel = level;
     }
 
     debug(msg) { // 0
+        let _time = moment();
+        let _formatted = _time.format("HH:mm:ss");
+
         if (listenedLevel <= this.logLevel.debug) {
-            console.debug(`[${this._formatted}]${chalk.gray(`[DEBUG] ${msg}`)}`)
+            console.debug(`[${_formatted}]${chalk.gray(`[DEBUG] ${msg}`)}`);
         }
     }
 
     info(msg) { // 1
+        let _time = moment();
+        let _formatted = _time.format("HH:mm:ss");
+
         if (listenedLevel <= this.logLevel.info) {
-            console.info(`[${this._formatted}]${chalk.white(`[INFO] ${msg}`)}`)
+            console.info(`[${_formatted}]${chalk.white(`[INFO] ${msg}`)}`);
         }
     }
     
     warning(msg) { // 2
+        let _time = moment();
+        let _formatted = _time.format("HH:mm:ss");
+
         if (listenedLevel <= this.logLevel.warning) {
-            console.warn(`[${this._formatted}]${chalk.yellow(`[WARNING] ${msg}`)}`)
+            console.warn(`[${_formatted}]${chalk.yellow(`[WARNING] ${msg}`)}`);
         }
     }
 
     error(msg) { // 3
+        let _time = moment();
+        let _formatted = _time.format("HH:mm:ss");
+
         if (listenedLevel <= this.logLevel.error) {
-            console.error(`[${this._formatted}]${chalk.red(`[ERROR] ${msg}`)}`)
+            console.error(`[${_formatted}]${chalk.red(`[ERROR] ${msg}`)}`);
         }
     }
 
     fatal(msg) { // 4
+        let _time = moment();
+        let _formatted = _time.format("HH:mm:ss");
+        
         if (listenedLevel <= this.logLevel.fatal) {
-            console.log(`[${this._formatted}]${chalk.bgRed.black(`[FATAL] ${msg}`)}`)
+            console.log(`[${_formatted}]${chalk.bgRed.black(`[FATAL] ${msg}`)}`);
         }
     }
 }

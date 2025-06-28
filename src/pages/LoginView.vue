@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script lang="ts">
 </script>
 
 <template>
-    <h1>Home Page</h1>
+    test
 </template>
 
 <style scoped>

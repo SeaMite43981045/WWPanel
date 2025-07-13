@@ -1,0 +1,16 @@
+{
+  "server": {
+    "node": [
+      {
+        "name": "default",
+        "host": "localhost",
+        "port": "23794",
+        "key": "106977fa3e7c440b9b27fdb29641ca7b6d4aa93f76e7891f"
+      }
+    ],
+    "front": {
+      "host": "localhost",
+      "port": 23793
+    }
+  }
+}

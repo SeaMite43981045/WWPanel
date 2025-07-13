@@ -59,10 +59,15 @@ const menuOptions: MenuOption[] = [
   }
 ]
 
+const menuTitleRef = ref('logo')
+const collapsed = ref(true)
+
 export default defineComponent({
   setup() {
+    menuTitleRef.value = collapsed ? 'logo' : 'collapsed-logo'
     return {
-      collapsed: ref(true),
+      collapsed: collapsed,
+      memuTitleClass: menuTitleRef,
       menuOptions,
     }
   }
@@ -84,18 +89,11 @@ export default defineComponent({
     >
       <div class="logo-container">
         <img 
-          v-if="!collapsed" 
           src="/wwpanel.png" 
-          class="logo"
+          :class="memuTitleClass"
           alt="Logo"
         >
         <h1 v-if="!collapsed" class="title">WWPanel</h1>
-        <img 
-          v-else 
-          src="/wwpanel.png" 
-          class="collapsed-logo"
-          alt="Logo"
-        >
       </div>
       <n-menu
         :collapsed="collapsed"
@@ -115,12 +113,13 @@ export default defineComponent({
   align-items: center;
   height: 64px; 
   padding: 0 24px;
+  gap: 12px;
   border-bottom: 1px solid var(--n-divider-color);
+  transition: 0.5s;
 }
 
 .logo {
   height: 32px;
-  margin-right: 12px;
 }
 
 .collapsed-logo {
@@ -138,5 +137,6 @@ export default defineComponent({
 .n-layout-sider--collapsed .logo-container {
   justify-content: center;
   padding: 0;
+  transition: 0.5s;
 }
 </style>

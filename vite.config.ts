@@ -1,12 +1,12 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-declare module '@vicons/ionicons5'
+import startup from './src/plugins/vite-plugin-startup'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), startup()],
   server:{
     host: 'localhost',
-    port: 5000
+    port: 23793
   }
 })

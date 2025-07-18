@@ -2,16 +2,17 @@
 import type { FormInst } from 'naive-ui'
 import { useMessage } from 'naive-ui'
 import { defineComponent, ref } from 'vue'
+import { useRouter } from 'vue-router';
 import { KeyOutline } from '@vicons/ionicons5'
-// import Cookies from 'js-cookie'
-import axios, { AxiosError } from 'axios'
+import axios, { AxiosError, type AxiosRequestConfig } from 'axios'
+import HttpRequest from '../common/httpRequest.ts';
 import type ResponseData from '../common/Interface.ts'
 import Logging from '../common/logging.ts'
-import Utils from '../common/utils.ts'
+import NodeUtil from '../common/node.ts'
 
 const logging = new Logging()
 const headers = new Headers()
-const utils = new Utils()
+const httpRequest = new HttpRequest()
 
 headers.append("Content-Type", "application/json")
 headers.append("Accept", "*/*")
@@ -23,6 +24,7 @@ export default defineComponent({
         KeyOutline
     },
     setup() {
+        const router = useRouter();
         const buttonLoadingRef = ref(false)
         const formRef = ref<FormInst | null>(null)
         const message = useMessage()
@@ -57,14 +59,9 @@ export default defineComponent({
             },
             handleValidateClick(e: MouseEvent) {
                 e.preventDefault()
-                formRef.value?.validate((errors) => {
+                formRef.value?.validate(async (errors) => {
                     if (!errors) {
                         buttonLoadingRef.value=true
-
-                        const raw = JSON.stringify({
-                            "username": formValue.value.username,
-                            "password": formValue.value.password
-                        })
 
                         // const requestOptions: RequestInit = {
                         //     method: 'POST',
@@ -75,37 +72,33 @@ export default defineComponent({
 
                         // const nodeKey: String = utils.getNode("default")?.key || ''.toString()
 
-                        const config = {
-                            method: 'post',
-                            url: 'http://localhost:23794/api/auth/login',
-                            headers: { 
-                                'Content-Type': 'application/json', 
-                                'Accept': '*/*',
-                                // 'Authorization': nodeKey || ''
-                            },
-                            data : raw
-                        }
-
-                        axios(config)
-                            .then(function (response) {
-                                const data: ResponseData = response.data
-                                if (data.status == 200) {
-                                    buttonLoadingRef.value = false
-                                    logging.info(document.cookie)
-                                    // const uuid = data.data.cookie.uuid
-                                    // Cookies.set('uuid', uuid)
-                                    message.info("登录成功！")
-                                } else {
-                                    message.error(data.data.errors.general)
-                                }
-                            })
-                            .catch(function (error: AxiosError) {
-                                if (error.status == 401) {
-                                    buttonLoadingRef.value = false
-                                    message.error("用户名或密码错误!")
-                                }
-                                error.code
-                            });
+                        httpRequest.login(formValue.value.username, formValue.value.password).then((response) => {
+                            const data: ResponseData = response.data
+                            if (data.status == 200) {
+                                buttonLoadingRef.value = false
+                                logging.debug(document.cookie)
+                                // const uuid = data.data.cookie.uuid
+                                // Cookies.set('uuid', uuid)
+                                message.info("登录成功！")
+                                router.push({ name: 'Dashboard' })
+                            } else {
+                                message.error(data.data.errors.general)
+                            }
+                        }).catch((error: AxiosError) => {
+                            if (error.status == 401) {
+                                buttonLoadingRef.value = false
+                                message.error("节点服务器密钥出错!")
+                            } else if (error.status == 400) {
+                                buttonLoadingRef.value = false
+                                message.error("用户名或密码错误!")
+                            } else if (error.status == 500) {
+                                buttonLoadingRef.value = false
+                                message.error("服务器错误!")
+                            } else {
+                                buttonLoadingRef.value = false
+                                message.error("未知错误!")
+                            }
+                        })
                     }
                 })
             }

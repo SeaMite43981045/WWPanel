@@ -5,6 +5,10 @@ let listenedLevel = 1;
 
 export default class Logging {
 
+    constructor() {
+        return this
+    }
+
     logLevel = {
     };
 

@@ -1,28 +1,21 @@
-import crypto from 'crypto'
-import Config from './config'
-import type { NodeConfig } from './Interface';
-
-const config: Config = new Config()
-
 export default class Utils {
-    generateSecureRandomKey(len: number): string {
+    generateSecureRandomKey(len: number): String {
         const array = new Uint8Array(len);
-        crypto.getRandomValues(array);
+        if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+            window.crypto.getRandomValues(array);
+        } else if (typeof globalThis !== 'undefined' && globalThis.crypto && globalThis.crypto.getRandomValues) {
+            globalThis.crypto.getRandomValues(array);
+        } else {
+            throw new Error('Secure random number generation is not supported in this environment.');
+        }
         let hexString = '';
         for (let i = 0; i < array.length; i++) {
             hexString += array[i].toString(16).padStart(2, '0');
         }
         return hexString;
     }
-    getNode(name: string): NodeConfig | undefined {
-        const nodes: Array<NodeConfig> = config.getConfig("server.node", {})
 
-        for (let i = 0; i < nodes.length; i++) {
-            const node = nodes[i]
-            
-            if (node.name == name) {
-                return node
-            }
-        }
+    sleep(ms: number) {
+        return new Promise(resolve => setTimeout(resolve, ms));
     }
 }

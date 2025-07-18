@@ -3,18 +3,17 @@ import type { Plugin } from 'vite'
 // import axios from 'axios'
 // import type ResponseData from '../src/common/ResponseData.ts'
 import Logging, { LoggingLevel } from '../common/logging.ts'
-import Config from '../common/config.ts'
+import LocalConfig from '../common/localConfig.ts'
 import type { NodeConfig } from '../common/Interface.ts'
 import type ResponseData from '../common/Interface.ts'
 import axios from 'axios'
 import Utils from '../common/utils.ts'
 
 const logging: Logging = new Logging()
-const config: Config = new Config()
+const config: LocalConfig = new LocalConfig()
 const utils: Utils = new Utils()
 
 logging.setListenedLevel(LoggingLevel.debug)
-config.initConfig()
 
 const nodes: Array<NodeConfig> = config.getConfig("server.node");
 let defaultNode: NodeConfig;
@@ -45,13 +44,34 @@ export default function startup(): Plugin {
 
           server.httpServer?.once('listening', () => {
             const reqStatusConfig = {
-                method: 'get',
-                url: `http://${defaultNode.host}:${defaultNode.port}/api/node/status`,
-                headers: { 
-                    'Content-Type': 'application/json', 
-                    'Accept': '*/*', 
-                }
+              method: 'get',
+              url: `http://${defaultNode.host}:${defaultNode.port}/api/node/status`,
+              headers: { 
+                  'Content-Type': 'application/json', 
+                  'Accept': '*/*', 
+              }
             }
+            const backendConfig = {
+              method: 'get',
+              url: `http://127.0.0.1:23792/api/status`,
+              headers: { 
+                  'Content-Type': 'application/json', 
+                  'Accept': '*/*', 
+              }
+            }
+            
+            axios(backendConfig)
+            .then(function (response) {
+              const setData: ResponseData = response.data
+
+              if (setData.status == 200) {
+                logging.info("successfully connected to backend server")
+              }
+            })
+            .catch(function (err) {
+              throw new Error(err)
+            })
+
             axios(reqStatusConfig)
             .then(function (response) {
               const data: ResponseData = response.data
@@ -59,7 +79,7 @@ export default function startup(): Plugin {
               if (!data.data.has_key) {
                 logging.info("First connect to the backend server, initialization...")
                 
-                const key: string = utils.generateSecureRandomKey(24)
+                const key: String = utils.generateSecureRandomKey(24)
 
                 const reqSetConfig = {
                     method: 'post',
@@ -84,7 +104,7 @@ export default function startup(): Plugin {
                       const node = nodes[i];
                       logging.debug("1" + JSON.stringify(node))
                       if (node.name == "default") {
-                        node.key = key                      
+                        node.key = key
                         logging.debug("2" + JSON.stringify(node))
                         nodes[i] = node
                         break
@@ -107,4 +127,8 @@ export default function startup(): Plugin {
           })
         }
     }
+}
+
+export function getDefaultNode(): NodeConfig {
+    return defaultNode;
 }

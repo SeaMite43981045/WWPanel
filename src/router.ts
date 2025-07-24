@@ -65,7 +65,7 @@ const router = createRouter({
   ]
 });
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
   if (to.path === '/logout') {
     Cookie.remove('uuid');
     logging.debug('User logged out');

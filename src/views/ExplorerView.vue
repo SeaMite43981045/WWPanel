@@ -46,6 +46,8 @@ const pathType: { [key: string]: string } = {
   file: "文件",
   lnk: "快捷方式",
   exe: "可执行文件",
+  txt: "文本文档",
+  log: "日志",
   zip: "zip 格式压缩包",
   json: "json 配置文件",
   yaml: "Yaml 配置文件",
@@ -153,7 +155,7 @@ const columns = [
   {
     title: '类型',
     key: 'type',
-    sorter: (row1: any, row2: any) => row1.name.localeCompare(row2.name, 'zh-Hans-CN', { sensitivity: 'accent' })
+    sorter: (row1: any, row2: any) => row1.type.localeCompare(row2.type, 'zh-Hans-CN', { sensitivity: 'accent' })
   },
   {
     title: '大小',
@@ -167,7 +169,18 @@ const columns = [
     title: '创建日期',
     key: 'time',
     sorter: {
-      compare: (a: any, b: any) => a.time - b.time,
+      compare: (a: any, b: any) => {
+        const atime = new Date(a.time).getTime()
+        const btime = new Date(b.time).getTime()
+
+        logging.info(a.time)
+        logging.info(b.time)
+
+        logging.info(atime)
+        logging.info(btime)
+
+        return a - b
+      },
       multiple: 1
     }
   },

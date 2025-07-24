@@ -1,7 +1,7 @@
 import moment from 'moment';
 import chalk from 'chalk';
 
-let listenedLevel = 1;
+let listenedLevel: number = 1;
 
 export default class Logging {
 

@@ -27,8 +27,8 @@ export default class NodeUtil {
             key: ""
         }
 
-        logging.info("1 " + JSON.stringify(nodes))
-        logging.info("2 " + JSON.stringify(await config.getConfig("server.node")))
+        logging.debug("1 " + JSON.stringify(nodes))
+        logging.debug("2 " + JSON.stringify(await config.getConfig("server.node")))
 
         for (let i = 0; i < nodes.length; i++) {
             const node = nodes[i]

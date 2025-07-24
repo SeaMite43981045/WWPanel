@@ -20,7 +20,7 @@ app.use(cors({
 app.use('/api/', apiRouter);
 
 config.initConfig();
-logging.setListenedLevel(logging.logLevel.debug);
+logging.setListenedLevel(logging.logLevel.info);
 
 app.listen(23792, '127.0.0.1', (err) => {
     if (err) {

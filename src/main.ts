@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import VueCookies from 'vue-cookies'
 import axios from 'axios'
 
 import App from './App.vue'
@@ -14,6 +13,7 @@ import Logging, { LoggingLevel } from './common/logging.ts'
 const logging: Logging = new Logging()
 
 logging.setListenedLevel(LoggingLevel.debug);
+
 axios.defaults.withCredentials = true
 
 router.beforeEach((to, _from, next) => {
@@ -23,9 +23,7 @@ router.beforeEach((to, _from, next) => {
   next();
 });
 
-const app = createApp(App)
-app.use(router)
-   .use(naive)
-   .use(VueCookies)
-app.config.globalProperties.$cookies = VueCookies as any
-app.mount('#app')
+createApp(App)
+  .use(router)
+  .use(naive)
+  .mount('#app')

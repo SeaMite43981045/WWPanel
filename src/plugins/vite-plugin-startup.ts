@@ -69,7 +69,9 @@ export default function startup(): Plugin {
               }
             })
             .catch(function (err) {
-              throw new Error(err)
+              logging.error(err)
+              logging.fatal("Failed to connected the backend server!")
+              throw new Error("Failed to connected the backend server!")
             })
 
             axios(reqStatusConfig)
@@ -121,7 +123,7 @@ export default function startup(): Plugin {
             })
             .catch(function (err) {
               logging.error(err)
-              logging.fatal("Failed to connected the backend server!")
+              logging.fatal("Failed to connected the node server!")
               server.close()
             })
           })

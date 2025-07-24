@@ -4,7 +4,7 @@ import { useMessage } from 'naive-ui'
 import { defineComponent, ref } from 'vue'
 import { useRouter } from 'vue-router';
 import { KeyOutline } from '@vicons/ionicons5'
-import axios, { AxiosError } from 'axios'
+import { AxiosError } from 'axios'
 import type ResponseData from '../common/Interface.ts'
 import HttpRequest from '../common/httpRequest.ts';
 

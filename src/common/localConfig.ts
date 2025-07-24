@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import Logging from './logging'
-import path from 'path';
+import path from 'path'
 
 const logging = new Logging()
 const jsonDict = path.join(__dirname, "../../Data")

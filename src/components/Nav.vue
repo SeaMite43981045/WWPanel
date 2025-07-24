@@ -102,7 +102,7 @@ export default defineComponent({
         :options="menuOptions"
       />
     </n-layout-sider>
-      <router-view></router-view>
+    <router-view></router-view>
   </n-layout>
 </template>
 

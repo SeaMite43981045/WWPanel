@@ -18,4 +18,15 @@ export default class Utils {
     sleep(ms: number) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
+
+    praseTimeMs(ms: number): string{
+        const date = new Date(ms);
+        const Y = date.getFullYear() + '-';
+        const M = (date.getMonth()+1 < 10 ? '0'+(date.getMonth()+1) : date.getMonth()+1) + '-';
+        const D = date.getDate() + ' ';
+        const h = date.getHours() + ':';
+        const m = date.getMinutes() + ':';
+        const s = date.getSeconds();
+        return Y + M + D + h + m + s
+    }
 }

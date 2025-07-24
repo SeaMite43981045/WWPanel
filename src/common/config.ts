@@ -29,7 +29,7 @@ export default class Config {
         const response = await axios.post('http://127.0.0.1:23792/api/config/get-config', rawData, config)
         
         const responseData: ConfigResponse = response.data;
-        logging.info(JSON.stringify(responseData.data.result));
+        logging.debug(JSON.stringify(responseData.data.result));
         return responseData.data.result;
     }
 
@@ -48,7 +48,7 @@ export default class Config {
             })
         const response = await axios.post('http://127.0.0.1:23792/api/config/set-config', rawData, config)
         const responseData: ConfigResponse = response.data;
-        logging.info(JSON.stringify(responseData.data.result));
+        logging.debug(JSON.stringify(responseData.data.result));
         return responseData.data.result;
     }
 }

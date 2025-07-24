@@ -42,6 +42,7 @@ const inputPath = ref<string>('')
 const pathType: { [key: string]: string } = {
   disk: "硬盘",
   directory: "文件夹",
+  dll: "应用程序扩展",
   file: "文件",
   lnk: "快捷方式",
   exe: "可执行文件",

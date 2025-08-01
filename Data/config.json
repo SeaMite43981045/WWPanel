@@ -4,8 +4,14 @@
       {
         "name": "default",
         "host": "localhost",
-        "port": "23794",
+        "port": 23794,
         "key": "f4c487f0b57861e38ebb77612f2c7cafc03a0de4563626f9"
+      },
+      {
+        "name": "Server",
+        "host": "192.168.100.8",
+        "port": 23794,
+        "key": "612f2c7cafc03a0de4563626f9f0b57861e38ebb77f4c487"
       }
     ],
     "front": {

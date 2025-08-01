@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { 
   NText,
@@ -91,68 +90,67 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <!-- 系统信息卡片 -->
-      <n-card title="系统信息" embedded :bordered="false" class="monitor-card">
-        <template #header-extra>
+  <n-card title="系统信息" embedded :bordered="false" class="monitor-card">
+    <template #header-extra>
+      <n-flex align="center" style="gap: 8px">
+        <n-icon :component="SystemIcon" size="20" color="#9b59b6" />
+        <n-text style="font-size: 0.9rem; color: #9b59b6">
+          系统状态
+        </n-text>
+      </n-flex>
+    </template>
+    
+    <n-flex vertical style="width: 100%; gap: 16px; padding: 8px 0">
+      <n-flex align="center" style="gap: 12px">
+        <n-icon 
+          :component="systemInfoData?.data?.info?.platform && platformIcons[systemInfoData.data.info.platform as keyof typeof platformIcons] 
+            ? platformIcons[systemInfoData.data.info.platform as keyof typeof platformIcons] 
+            : PlatformIcon" 
+          size="24" 
+          color="#3498db" 
+        />
+        <n-flex vertical style="gap: 4px">
+          <n-text depth="3" style="font-size: 0.85rem">操作系统</n-text>
           <n-flex align="center" style="gap: 8px">
-            <n-icon :component="SystemIcon" size="20" color="#9b59b6" />
-            <n-text style="font-size: 0.9rem; color: #9b59b6">
-              系统状态
-            </n-text>
-          </n-flex>
-        </template>
-        
-        <n-flex vertical style="width: 100%; gap: 16px; padding: 8px 0">
-          <n-flex align="center" style="gap: 12px">
-            <n-icon 
-              :component="systemInfoData?.data?.info?.platform && platformIcons[systemInfoData.data.info.platform as keyof typeof platformIcons] 
-                ? platformIcons[systemInfoData.data.info.platform as keyof typeof platformIcons] 
-                : PlatformIcon" 
-              size="24" 
-              color="#3498db" 
-            />
-            <n-flex vertical style="gap: 4px">
-              <n-text depth="3" style="font-size: 0.85rem">操作系统</n-text>
-              <n-flex align="center" style="gap: 8px">
-                <n-text strong>{{ systemInfoData?.data?.info?.os || '-' }}</n-text>
-                <n-tag :bordered="false" size="small" type="info">
-                  {{ systemInfoData?.data?.info?.type || '-' }}
-                </n-tag>
-              </n-flex>
-            </n-flex>
-          </n-flex>
-          
-          <n-flex align="center" style="gap: 12px">
-            <n-icon :component="PlatformIcon" size="24" color="#e67e22" />
-            <n-flex vertical style="gap: 4px">
-              <n-text depth="3" style="font-size: 0.85rem">平台</n-text>
-              <n-text strong>{{ systemInfoData?.data?.info?.platform || '-' }}</n-text>
-            </n-flex>
-          </n-flex>
-          
-          <n-flex align="center" style="gap: 12px">
-            <n-icon :component="SystemIcon" size="24" color="#2ecc71" />
-            <n-flex vertical style="gap: 4px">
-              <n-text depth="3" style="font-size: 0.85rem">机器类型</n-text>
-              <n-text strong>{{ systemInfoData?.data?.info?.machine || '-' }}</n-text>
-            </n-flex>
-          </n-flex>
-          
-          <n-flex align="center" style="gap: 12px">
-            <n-icon :component="UptimeIcon" size="24" color="#e74c3c" />
-            <n-flex vertical style="gap: 4px">
-              <n-text depth="3" style="font-size: 0.85rem">运行时间</n-text>
-              <n-text strong>{{ formattedUptime }}</n-text>
-            </n-flex>
+            <n-text strong>{{ systemInfoData?.data?.info?.os || '-' }}</n-text>
+            <n-tag :bordered="false" size="small" type="info">
+              {{ systemInfoData?.data?.info?.type || '-' }}
+            </n-tag>
           </n-flex>
         </n-flex>
-      </n-card>
+      </n-flex>
+      
+      <n-flex align="center" style="gap: 12px">
+        <n-icon :component="PlatformIcon" size="24" color="#e67e22" />
+        <n-flex vertical style="gap: 4px">
+          <n-text depth="3" style="font-size: 0.85rem">平台</n-text>
+          <n-text strong>{{ systemInfoData?.data?.info?.platform || '-' }}</n-text>
+        </n-flex>
+      </n-flex>
+      
+      <n-flex align="center" style="gap: 12px">
+        <n-icon :component="SystemIcon" size="24" color="#2ecc71" />
+        <n-flex vertical style="gap: 4px">
+          <n-text depth="3" style="font-size: 0.85rem">机器类型</n-text>
+          <n-text strong>{{ systemInfoData?.data?.info?.machine || '-' }}</n-text>
+        </n-flex>
+      </n-flex>
+      
+      <n-flex align="center" style="gap: 12px">
+        <n-icon :component="UptimeIcon" size="24" color="#e74c3c" />
+        <n-flex vertical style="gap: 4px">
+          <n-text depth="3" style="font-size: 0.85rem">运行时间</n-text>
+          <n-text strong>{{ formattedUptime }}</n-text>
+        </n-flex>
+      </n-flex>
+    </n-flex>
+  </n-card>
 </template>
 
 <style scoped>
 .monitor-card {
-  width: 600px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 600px;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -195,29 +193,36 @@ onUnmounted(() => {
 }
 
 /* 响应式设计 */
-@media (max-width: 860px) {
+@media (max-width: 1991px) {
   .monitor-card {
-    width: 100%;
-    max-width: 420px;
-    transition: 500ms;
+    max-width: 300px;
+    transition: 100ms ease-out;
   }
   
   .status-card {
     padding: 10px 15px;
-    transition: 500ms;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 1600px) {
   .monitor-card {
-    width: 340px;
-    transition: 500ms;
+    max-width: 300px;
+    transition: 100ms ease-out;
   }
   
   .status-card {
-    flex-direction: column;
-    gap: 8px;
-    transition: 500ms;
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 1591px) {
+  .monitor-card {
+    max-width: 1120px;
+    transition: 100ms ease-out;
+  }
+  
+  .status-card {
+    padding: 10px 15px;
   }
 }
 </style>

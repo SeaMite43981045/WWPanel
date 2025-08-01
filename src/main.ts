@@ -9,19 +9,17 @@ import 'vfonts/FiraCode.css'
 import naive from 'naive-ui'
 import Logging, { LoggingLevel } from './common/logging.ts'
 
-
 const logging: Logging = new Logging()
 
-logging.setListenedLevel(LoggingLevel.debug);
-
+logging.setListenedLevel(LoggingLevel.debug)
 axios.defaults.withCredentials = true
 
 router.beforeEach((to, _from, next) => {
   if (to.meta.title) {
-    document.title = "WWPanel - " + to.meta.title as string;
+    document.title = "WWPanel - " + to.meta.title as string
   }
-  next();
-});
+  next()
+})
 
 createApp(App)
   .use(router)

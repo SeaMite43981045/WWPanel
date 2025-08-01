@@ -1,12 +1,14 @@
-<script lang="ts">
+<script setup lang="ts">
 import type { FormInst } from 'naive-ui'
 import { useMessage } from 'naive-ui'
-import { defineComponent, ref } from 'vue'
-import { useRouter } from 'vue-router';
-import { KeyOutline } from '@vicons/ionicons5'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { AxiosError } from 'axios'
 import type ResponseData from '../common/Interface.ts'
-import HttpRequest from '../common/httpRequest.ts';
+import HttpRequest from '../common/httpRequest.ts'
+import {
+    KeyRound as KeyIcon
+} from 'lucide'
 
 const headers = new Headers()
 const httpRequest = new HttpRequest()
@@ -16,93 +18,72 @@ headers.append("Accept", "*/*")
 headers.append("Connection", "keep-alive")
 
 
-export default defineComponent({
-    components: {
-        KeyOutline
-    },
-    setup() {
-        const router = useRouter();
-        const buttonLoadingRef = ref(false)
-        const formRef = ref<FormInst | null>(null)
-        const message = useMessage()
-        const formValue= ref({
-            username: '',
-            password: ''
-        })
-
-
-        message.warning(
-            '请先注册！',
-            {
-                closable: true
-            }
-        )
-        return { 
-            KeyOutline,
-            formRef,
-            loading: buttonLoadingRef,
-            formValue: formValue,
-            rules: {
-                username: {
-                    required: true,
-                    message: '请输入用户名',
-                    trigger: ['input', 'blur']
-                },
-                password: {
-                    required: true,
-                    message: '请输入密码',
-                    trigger: ['input', 'blur']
-                }
-            },
-            handleValidateClick(e: MouseEvent) {
-                e.preventDefault()
-                formRef.value?.validate(async (errors) => {
-                    if (!errors) {
-                        buttonLoadingRef.value=true
-
-                        // const requestOptions: RequestInit = {
-                        //     method: 'POST',
-                        //     headers: headers,
-                        //     body: raw,
-                        //     redirect: 'follow'
-                        // };
-
-                        // const nodeKey: String = utils.getNode("default")?.key || ''.toString()
-
-
-                        httpRequest.register(formValue.value.username, formValue.value.password).then((response) => {
-                            const data: ResponseData = response.data
-                            if (data.status == 200) {
-                                buttonLoadingRef.value = false
-                                // const uuid = data.data.cookie.uuid
-                                // Cookies.set('uuid', uuid)
-                                message.info("注册成功！")
-                                router.push({ name: 'Login' })
-                            } else {
-                                message.error(data.data.errors.general)
-                            }
-                        }).catch((error: AxiosError) => {
-                            const data: ResponseData = error.response?.data as ResponseData
-                            if (error.status == 401) {
-                                buttonLoadingRef.value = false
-                                message.error("节点服务器密钥出错!")
-                            } else if (error.status == 400) {
-                                buttonLoadingRef.value = false
-                                message.error(data.data.errors.general)
-                            } else if (error.status == 500) {
-                                buttonLoadingRef.value = false
-                                message.error("服务器错误!")
-                            } else {
-                                buttonLoadingRef.value = false
-                                message.error("未知错误!")
-                            }
-                        })
-                    }
-                })
-            }
-        }
-    }
+const router = useRouter()
+const buttonLoadingRef = ref(false)
+const formRef = ref<FormInst | null>(null)
+const message = useMessage()
+const formValue= ref({
+    username: '',
+    password: ''
 })
+
+
+message.warning(
+    '请先注册！',
+    {
+        closable: true
+    }
+)
+
+const loading = buttonLoadingRef
+
+const rules = {
+    username: {
+        required: true,
+        message: '请输入用户名',
+        trigger: ['input', 'blur']
+    },
+    password: {
+        required: true,
+        message: '请输入密码',
+        trigger: ['input', 'blur']
+    }
+}
+
+const handleValidateClick = (e: MouseEvent) => {
+    e.preventDefault()
+    formRef.value?.validate(async (errors) => {
+        if (!errors) {
+            buttonLoadingRef.value=true
+
+            httpRequest.register(formValue.value.username, formValue.value.password).then((response) => {
+                const data: ResponseData = response.data
+                if (data.status == 200) {
+                    buttonLoadingRef.value = false
+                    message.info("注册成功！")
+                    router.push({ name: 'Login' })
+                } else {
+                    message.error(data.data.errors.general)
+                }
+            }).catch((error: AxiosError) => {
+                const data: ResponseData = error.response?.data as ResponseData
+                if (error.status == 401) {
+                    buttonLoadingRef.value = false
+                    message.error("节点服务器密钥出错!")
+                } else if (error.status == 400) {
+                    buttonLoadingRef.value = false
+                    message.error(data.data.errors.general)
+                } else if (error.status == 500) {
+                    buttonLoadingRef.value = false
+                    message.error("服务器错误!")
+                } else {
+                    buttonLoadingRef.value = false
+                    message.error("未知错误!")
+                }
+            })
+        }
+    })
+}
 </script>
 
 <template>
@@ -113,7 +94,7 @@ export default defineComponent({
     >
         <n-card hoverable>
             <n-flex>
-                <n-icon size="36" :component="KeyOutline" :depth="2" />
+                <n-icon size="36" :component="KeyIcon" :depth="2" />
                 <h1 style="margin: 0;">账户注册</h1>
                 <n-flex justify="bottom">
                     <n-form

@@ -209,18 +209,24 @@ onUnmounted(() => {
 }
 
 /* 响应式设计 */
+@media (max-width: 1700px) {
+  .monitor-card {
+    max-width: 550px;
+    transition: 200ms;
+  }
+}
+
 @media (max-width: 860px) {
   .monitor-card {
-    width: 100%;
     max-width: 420px;
-    transition: 500ms;
+    transition: 200ms;
   }
 }
 
 @media (max-width: 480px) {
   .monitor-card {
     width: 340px;
-    transition: 500ms;
+    transition: 200ms;
   }
 }
 </style>

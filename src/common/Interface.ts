@@ -132,6 +132,7 @@ export interface ExplorerTableColumn {
     path: string,
     name: string,
     type: string,
+    typeText: string,
     size: string,
     time: string,
     mtime: string
@@ -162,4 +163,33 @@ export interface PathProperties {
     size: number,
     mtimeMs: number,
     birthtimeMs: number
+}
+
+export interface FilePropertiesResponse {
+    status: number,
+    message: string,
+    data: {
+        errors: {},
+        fileStats: {
+            atimeMs: number,
+            mtimeMs: number,
+            ctimeMs: number,
+            birthtimeMS: number,
+            uid: number,
+            gid: number,
+            blocks: number,
+            size: number,
+            isDirectory: boolean,
+            isFile: boolean
+        }
+    }
+}
+
+export interface FileContentResponse {
+    status: number,
+    message: string,
+    data: {
+        errors: {},
+        content: string
+    }
 }

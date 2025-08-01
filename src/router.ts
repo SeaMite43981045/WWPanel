@@ -7,6 +7,7 @@ import RegisterView from './views/RegisterView.vue'
 import Logging from './common/logging'
 import Cookie from 'js-cookie'
 import ExplorerView from './views/ExplorerView.vue'
+import NodeView from './views/NodeView.vue'
 
 const logging: Logging = new Logging()
 const allowedNames: Array<string> = ['Login', 'Register']
@@ -33,6 +34,15 @@ const router = createRouter({
       component: ExplorerView,
       meta: {
         title: "资源管理器",
+        requireLogin: true
+      }
+    },
+    {
+      path: '/node',
+      name: 'Node',
+      component: NodeView,
+      meta: {
+        title: "节点管理",
         requireLogin: true
       }
     },

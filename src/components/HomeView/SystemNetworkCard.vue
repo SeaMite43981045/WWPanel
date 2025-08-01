@@ -145,11 +145,6 @@ const chartOption = computed(() => {
               color: 'rgba(255, 255, 255, 0.7)'
             }
           },
-          dataZoom: [{
-            type: 'inside',
-            start: Math.max(0, (txBytesArray.value.length - 20) / txBytesArray.value.length * 100),
-            end: 100
-          }],
           series: [
             {
               name: '发送数据 (MB)',
@@ -264,12 +259,12 @@ onUnmounted(() => {
 <style scoped>
 
 .monitor-card {
-  width: 1224px;
+  width: 1840px;
   max-width: 100%;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  margin-bottom: 10px
+  margin-bottom: 10px;
 }
 
 .monitor-card:hover {
@@ -284,18 +279,42 @@ onUnmounted(() => {
 }
 
 /* 响应式设计 */
+@media (max-width: 1991px) {
+  .monitor-card {
+    width: 100%;
+    max-width: 1540px;
+    transition: 300ms ease-out;
+  }
+}
+
+@media (max-width: 1700px) {
+  .monitor-card {
+    width: 100%;
+    max-width: 1440px;
+    transition: 300ms ease-out;
+  }
+}
+
+@media (max-width: 1591px) {
+  .monitor-card {
+    width: 100%;
+    max-width: 1120px;
+    transition: 300ms ease-out;
+  }
+}
+
 @media (max-width: 860px) {
   .monitor-card {
     width: 100%;
     max-width: 420px;
-    transition: 500ms;
+    transition: 300ms ease-out;
   }
 }
 
 @media (max-width: 480px) {
   .monitor-card {
     width: 340px;
-    transition: 500ms;
+    transition: 300ms ease-out;
   }
 }
 </style>

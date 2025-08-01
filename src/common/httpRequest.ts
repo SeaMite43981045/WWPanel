@@ -1,20 +1,21 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios"
 import Cookies from 'universal-cookie'
-import NodeUtil from "./node"
 import Logging from "./logging"
+import Global from "../global"
 
-const nodeUtil: NodeUtil = new NodeUtil()
 const logging: Logging = new Logging()
 const cookies: Cookies = new Cookies()
-const defaultNode = await nodeUtil.getDefaultNode()
+const global: Global = new Global()
 
-const baseUrl: string = `http://${defaultNode.host}:${defaultNode.port}/api/`
+const currentNode = global.getCurrentNode()
+
+const baseUrl: string = `http://${currentNode.host}:${currentNode.port}/api/`
 
 export default class HttpRequest {
     async login(username: string, password: string): Promise<AxiosResponse<any, any>> {
-        logging.debug(JSON.stringify(defaultNode))
+        logging.debug(JSON.stringify(currentNode))
         const url: string = baseUrl + 'auth/login'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const data = JSON.stringify({
             "username": `${username}`,
@@ -37,9 +38,9 @@ export default class HttpRequest {
     }
 
     async register(username: string, password: string): Promise<AxiosResponse<any, any>> {
-        logging.debug(JSON.stringify(defaultNode))
+        logging.debug(JSON.stringify(currentNode))
         const url: string = baseUrl + 'auth/register'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const data = JSON.stringify({
             "username": `${username}`,
@@ -66,7 +67,7 @@ export default class HttpRequest {
         const cookie = cookies.get('uuid')
 
         const url: string = baseUrl + 'system/hardware'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const requestConfig: AxiosRequestConfig = {
             method: 'get',
@@ -88,7 +89,7 @@ export default class HttpRequest {
         const cookie = cookies.get('uuid')
 
         const url: string = baseUrl + 'system/info'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const requestConfig: AxiosRequestConfig = {
             method: 'get',
@@ -110,7 +111,7 @@ export default class HttpRequest {
         const cookie = cookies.get('uuid')
 
         const url: string = baseUrl + 'system/network'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const requestConfig: AxiosRequestConfig = {
             method: 'get',
@@ -132,7 +133,7 @@ export default class HttpRequest {
         const cookie = cookies.get('uuid')
 
         const url: string = baseUrl + 'file/get-disk-properties'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const requestConfig: AxiosRequestConfig = {
             method: 'get',
@@ -154,7 +155,7 @@ export default class HttpRequest {
         const cookie = cookies.get('uuid')
 
         const url: string = baseUrl + 'file/get-directory'
-        const key: string = defaultNode.key as string
+        const key: string = currentNode.key as string
 
         const data = JSON.stringify({
             "dirPath": dirPath.toString()
@@ -171,6 +172,86 @@ export default class HttpRequest {
                 'UserUUID': `${cookie}`
             },
             data: data
+        }
+
+        const req = await axios(requestConfig)
+        return req
+    }
+
+    async getFileProperties(dirPath: string): Promise<AxiosResponse<any, any>> {
+        logging.info(dirPath)
+        const cookie = cookies.get('uuid')
+
+        const url: string = baseUrl + 'file/get-file-properties'
+        const key: string = currentNode.key as string
+
+        const data = JSON.stringify({
+            "path": `${dirPath}`
+        })
+
+        const requestConfig: AxiosRequestConfig = {
+            method: 'post',
+            url: `${url}`,
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `${key}`, 
+                'Accept': '*/*',
+                'UserUUID': `${cookie}`
+            },
+            data : data
+        }
+
+        const req = await axios(requestConfig)
+        return req
+    }
+
+    async getFileContent(dirPath: string): Promise<AxiosResponse<any, any>> {
+        const cookie = cookies.get('uuid')
+
+        const url: string = baseUrl + 'file/get-file-content'
+        const key: string = currentNode.key as string
+
+        const data = JSON.stringify({
+            "path": `${dirPath}`
+        })
+
+        const requestConfig: AxiosRequestConfig = {
+            method: 'post',
+            url: `${url}`,
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `${key}`, 
+                'Accept': '*/*',
+                'UserUUID': `${cookie}`
+            },
+            data : data
+        }
+
+        const req = await axios(requestConfig)
+        return req
+    }
+
+    async writeFileContent(dirPath: string, content: string): Promise<AxiosResponse<any, any>> {
+        const cookie = cookies.get('uuid')
+
+        const url: string = baseUrl + 'file/write-file-content'
+        const key: string = currentNode.key as string
+
+        const data = JSON.stringify({
+            "path": `${dirPath}`,
+            "content": `${content}`
+        })
+
+        const requestConfig: AxiosRequestConfig = {
+            method: 'post',
+            url: `${url}`,
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `${key}`, 
+                'Accept': '*/*',
+                'UserUUID': `${cookie}`
+            },
+            data : data
         }
 
         const req = await axios(requestConfig)

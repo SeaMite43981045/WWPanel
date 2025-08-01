@@ -2,17 +2,18 @@
 
 import type { MenuOption } from 'naive-ui'
 import type { Component } from 'vue'
-import {
-  Home,
-  FileTrayFull,
-  SettingsSharp,
-} from '@vicons/ionicons5'
 import { NIcon } from 'naive-ui'
-import { defineComponent, h, ref } from 'vue'
+import { defineComponent, h, ref, render } from 'vue'
 import { RouterLink } from 'vue-router'
+import {
+  House as HomeIcon,
+  Folders as ExplorerIcon,
+  Server as NodeIcon,
+  Bolt as SettingIcon
+} from 'lucide-vue-next'
 
 function renderIcon(icon: Component) {
-  return () => h(NIcon, null, { default: () => h(icon) })
+  return () => h(icon)
 }
 
 const menuOptions: MenuOption[] = [
@@ -21,31 +22,57 @@ const menuOptions: MenuOption[] = [
       RouterLink,
       {
         to: {
-          path: '/'
+          name: 'Dashboard'
         }
       },
       { default: () => '主页' }
     ),
     key: 'home',
-    icon: renderIcon(Home)
+    icon: renderIcon(HomeIcon)
   },
   {
     label: () => h(
       RouterLink,
       {
         to: {
-          path: '/explorer'
+          name: 'SystemMonitor'
         }
       },
-      {default: () => '文件管理器'}
+      { default: () => '系统监控' }
+    ),
+    key: 'systemMonitor',
+    icon: renderIcon(HomeIcon)
+  },
+  {
+    label: () => h(
+      RouterLink,
+      {
+        to: {
+          name: 'Explorer'
+        }
+      },
+      {default: () => '资源管理器'}
     ),
     key: 'explorer',
-    icon: renderIcon(FileTrayFull)
+    icon: renderIcon(ExplorerIcon)
+  },
+  {
+    label: () => h(
+      RouterLink,
+      {
+        to: {
+          name: 'Node'
+        }
+      },
+      {default: () => '节点管理'}
+    ),
+    key: 'node',
+    icon: renderIcon(NodeIcon)
   },
   {
     label: '设置',
     key: 'settings',
-    icon: renderIcon(SettingsSharp),
+    icon: renderIcon(SettingIcon),
     children: [
       {
         label: '通用',

@@ -15,7 +15,7 @@ export default class Config {
 
     async getConfig(key: string, def: any | undefined = undefined): Promise<any> {
         const config: AxiosRequestConfig = {
-            url: 'http://127.0.0.1:23792/api/config/get-config',
+            url: `${__BACKEND_URL__}/api/config/get-config`,
             method: 'post',
             headers: {
                 'Content-Type': 'application/json',
@@ -26,7 +26,7 @@ export default class Config {
                 "key": key,
                 "def": def
             })
-        const response = await axios.post('http://127.0.0.1:23792/api/config/get-config', rawData, config)
+        const response = await axios.post(`${__BACKEND_URL__}/api/config/get-config`, rawData, config)
         
         const responseData: ConfigResponse = response.data;
         logging.debug(JSON.stringify(responseData.data.result));
@@ -35,7 +35,7 @@ export default class Config {
 
     async setConfig(key: string, val: any): Promise<any> {
         const config: AxiosRequestConfig = {
-            url: 'http://127.0.0.1:23792/api/config/get-config',
+            url: `${__BACKEND_URL__}/api/config/get-config`,
             method: 'post',
             headers: {
                 'Content-Type': 'application/json',
@@ -46,7 +46,7 @@ export default class Config {
                 "key": key,
                 "val": val
             })
-        const response = await axios.post('http://127.0.0.1:23792/api/config/set-config', rawData, config)
+        const response = await axios.post(`${__BACKEND_URL__}/api/config/set-config`, rawData, config)
         const responseData: ConfigResponse = response.data;
         logging.debug(JSON.stringify(responseData.data.result));
         return responseData.data.result;

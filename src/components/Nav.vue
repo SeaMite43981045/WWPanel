@@ -2,14 +2,15 @@
 
 import type { MenuOption } from 'naive-ui'
 import type { Component } from 'vue'
-import { NIcon } from 'naive-ui'
-import { defineComponent, h, ref, render } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   House as HomeIcon,
   Folders as ExplorerIcon,
   Server as NodeIcon,
-  Bolt as SettingIcon
+  Blocks as DeployIcon,
+  // Bolt as SettingIcon,
+  Activity as ActivityIcon
 } from 'lucide-vue-next'
 
 function renderIcon(icon: Component) {
@@ -41,7 +42,7 @@ const menuOptions: MenuOption[] = [
       { default: () => '系统监控' }
     ),
     key: 'systemMonitor',
-    icon: renderIcon(HomeIcon)
+    icon: renderIcon(ActivityIcon)
   },
   {
     label: () => h(
@@ -61,6 +62,19 @@ const menuOptions: MenuOption[] = [
       RouterLink,
       {
         to: {
+          name: 'Deploy'
+        }
+      },
+      {default: () => '环境部署'}
+    ),
+    key: 'deploy',
+    icon: renderIcon(DeployIcon)
+  },
+  {
+    label: () => h(
+      RouterLink,
+      {
+        to: {
           name: 'Node'
         }
       },
@@ -68,22 +82,38 @@ const menuOptions: MenuOption[] = [
     ),
     key: 'node',
     icon: renderIcon(NodeIcon)
-  },
-  {
-    label: '设置',
-    key: 'settings',
-    icon: renderIcon(SettingIcon),
-    children: [
-      {
-        label: '通用',
-        key: 'generalSettings'
-      },
-      {
-        label: '账户',
-        key: 'accountSettings'
-      },
-    ]
-  }
+  } //,
+  // {
+  //   label: '设置',
+  //   key: 'settings',
+  //   icon: renderIcon(SettingIcon),
+  //   children: [
+  //     {
+  //       label: () => h(
+  //         RouterLink,
+  //         {
+  //           to: {
+  //             name: 'GeneralSettings'
+  //           }
+  //         },
+  //         {default: () => '通用'}
+  //       ),
+  //       key: 'generalSettings',
+  //     },
+  //     {
+  //       label: () => h(
+  //         RouterLink,
+  //         {
+  //           to: {
+  //             name: 'AccountSettings'
+  //           }
+  //         },
+  //         {default: () => '账户'}
+  //       ),
+  //       key: 'accountSettings',
+  //     }
+  //   ]
+  // }
 ]
 
 const menuTitleRef = ref('logo')

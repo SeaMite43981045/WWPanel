@@ -8,18 +8,14 @@ import {
   NLayout,
   NScrollbar
 } from 'naive-ui'
-import Logging from '../common/logging'
 
-const logging = new Logging()
 const greet = ref<string>('')
 const hours = new Date().getHours()
 
-logging.info(hours)
-
 if (hours <= 2) {
-  greet.value = "这么晚了，赶紧去睡觉吧。"
-} else if (hours <= 6) {
-  greet.value = "起这么早？再去睡会吧。"
+  greet.value = "夜深了，赶紧去睡觉吧。"
+} else if (hours <= 5) {
+  greet.value = "天还没亮，再去睡会吧。"
 } else if (hours <= 10) {
   greet.value = "早上好，欢迎登录 WWPanel! "
 } else if (hours <= 12) {
@@ -31,7 +27,7 @@ if (hours <= 2) {
 } else if (hours <= 22) {
   greet.value = "晚上好，欢迎登录 WWPanel! "
 } else if (hours <= 24) {
-  greet.value = "这么晚了，赶紧去睡觉吧。"
+  greet.value = "夜深了，赶紧去睡觉吧。"
 }
 </script>
 

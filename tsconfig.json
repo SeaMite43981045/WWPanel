@@ -10,6 +10,7 @@
       "better-sqlite3",
       "sql.js"
     ],
+    "lib": ["DOM", "DOM.Iterable"],
     "paths": {
       "vuex": ["./node_modules/vuex/types"] 
     }

@@ -8,10 +8,10 @@ import 'vfonts/Lato.css'
 import 'vfonts/FiraCode.css'
 import naive from 'naive-ui'
 import Logging, { LoggingLevel } from './common/logging.ts'
-
 const logging: Logging = new Logging()
 
 logging.setListenedLevel(LoggingLevel.debug)
+
 axios.defaults.withCredentials = true
 
 router.beforeEach((to, _from, next) => {

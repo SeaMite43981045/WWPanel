@@ -6,14 +6,15 @@ export default interface ResponseData {
         errors: {
             general: any
         }
+        token: string
     }
 }
 
 export interface NodeConfig {
-    name: String,
-    host: String,
+    name: string,
+    host: string,
     port: number,
-    key: String
+    key: string
 }
 
 export interface SystemHardwareResponse {
@@ -192,4 +193,52 @@ export interface FileContentResponse {
         errors: {},
         content: string
     }
+}
+
+export interface DownloadTask {
+    id?: string,
+    taskId?: string,
+    version: string,
+    type: 'java' | 'nodejs' | 'python' | 'git',
+    status: 'pending' | 'downloading' | 'completed' | 'failed',
+    progress: number,
+    totalSize: number,
+    downloadedSize: number,
+    startTime: number,
+    endTime: number | null
+    filePath: string
+    error: string | null
+}
+
+export interface InstallTask {
+    taskId: string,
+    version: string,
+    type: 'java' | 'nodejs' | 'python' | 'git',
+    status: 'installing' | 'completed' | 'failed',
+    startTime: number,
+    elapsedTime: number,
+    error: string | null
+}
+
+export interface InstallOption {
+    require: [
+        ...InstallOptionEntry[]
+    ],
+    default: [
+        ...InstallOptionEntry[]
+    ],
+    custom: [
+        ...InstallOptionEntry[]
+    ]
+}
+
+export interface InstallOptionEntry {
+    name: string,
+    description: string,
+    type: "Input" | "Radio"
+    prompt: string,
+    choices?: {
+        label: string, value: string
+    }[],
+    default?: string
 }

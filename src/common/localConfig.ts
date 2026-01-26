@@ -43,8 +43,8 @@ export default class LocalConfig {
         let value = config;
         for (let i = 0; i < keys.length; i++) {
             const key = keys[i];
-            logging.debug(key);
-            logging.debug(JSON.stringify(value));
+            // logging.debug(key);
+            // logging.debug(JSON.stringify(value));
             try {
                 value = value[key];
             } catch {

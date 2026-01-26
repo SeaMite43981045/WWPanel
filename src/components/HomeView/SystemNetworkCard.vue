@@ -12,16 +12,16 @@ import {
 } from 'naive-ui'
 import HttpRequest from '../../common/httpRequest'
 import { BarChartOutline } from '@vicons/ionicons5'
-import { use, graphic } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
-import { LineChart } from 'echarts/charts';
+import { use, graphic } from 'echarts/core'
+import { CanvasRenderer } from 'echarts/renderers'
+import { LineChart } from 'echarts/charts'
 import {
   GridComponent,
   TitleComponent,
   TooltipComponent,
   LegendComponent
-} from 'echarts/components';
-import VChart from 'vue-echarts';
+} from 'echarts/components'
+import VChart from 'vue-echarts'
 
 // 注册必要的ECharts组件
 use([
@@ -31,7 +31,7 @@ use([
   TitleComponent,
   TooltipComponent,
   LegendComponent
-]);
+])
 const router: Router = useRouter()
 const message: MessageApi = useMessage()
 const logging: Logging = new Logging()
@@ -217,7 +217,7 @@ const chartOption = computed(() => {
               animationDelay: (idx: number) => idx * 10 + 5
             }
           ]
-        };
+        }
       })
 
 const startPolling = () => {

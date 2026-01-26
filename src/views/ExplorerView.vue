@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NLayout } from 'naive-ui';
 import DataTableCard from '../components/ExplorerView/DataTableCard.vue';
 
 </script>

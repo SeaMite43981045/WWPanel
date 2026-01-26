@@ -130,14 +130,14 @@ async function showPropertiesModal(
               {
                 label: '创建时间',
               },
-              () => `${utils.praseTimeMs(props?.data.fileStats.birthtimeMS || 0)}`
+              () => `${utils.parseTimeMs(props?.data.fileStats.birthtimeMS || 0)}`
             ),
             h(
               NStatistic,
               {
                 label: '修改时间',
               },
-              () => `${utils.praseTimeMs(props?.data.fileStats.mtimeMs || 0)}`
+              () => `${utils.parseTimeMs(props?.data.fileStats.mtimeMs || 0)}`
             )
           ]
         }

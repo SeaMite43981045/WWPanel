@@ -64,10 +64,10 @@ export default class NodeUtil {
 
     async modifyNode(oldName: string, newNode: NodeConfig): Promise<void> {
         let nodes: NodeConfig[] = await config.getConfig("server.node", {})
-        nodes.push(newNode)
         nodes = nodes.filter((node) => {
             return node.name !== oldName
         })
+        nodes.push(newNode)
         config.setConfig("server.node", nodes)
     }
 
@@ -81,10 +81,10 @@ export default class NodeUtil {
                 'Content-Type': 'application/json', 
                 'Accept': '*/*',
             },
+            timeout: 1000
         }
 
         const res = await axios(requestConfig)
-
 
         if (res.status == 200) {
             return true

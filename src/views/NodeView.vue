@@ -13,10 +13,11 @@ import {
     NForm,
     NFormItem,
     NInput,
+    NScrollbar
 } from 'naive-ui'
 import { useMessage, useModal } from 'naive-ui'
 import NodeUtil from '../common/node'
-import Global from '../global'
+import global from '../global'
 import Logging from '../common/logging'
 import Utils from '../common/utils'
 
@@ -25,7 +26,6 @@ interface NodeWithStatus extends NodeConfig {
 }
 
 const nodeUtil = new NodeUtil()
-const global = new Global()
 const logging = new Logging()
 const utils = new Utils()
 const modal = useModal()
@@ -48,20 +48,18 @@ const fetchNodeData = async () => {
             return
         }
         
-        logging.debug("1")
         isLoading.value = true
         const nodeStatusPromises = data.map(async (node) => {
-        try {
-            const online = await nodeUtil.isNodeOnline(node.name)
-            return { ...node, online }
-        } catch (e) {
-            return { ...node, online: false }
-        }
+            try {
+                const online = await nodeUtil.isNodeOnline(node.name)
+                return { ...node, online }
+            } catch (e) {
+                return { ...node, online: false }
+            }
         })
 
         nodesRef.value = await Promise.all(nodeStatusPromises)
         isLoading.value = false
-        logging.debug("2")
     } catch (e) {
         console.error("加载节点失败", e)
         nodesRef.value = []
@@ -159,10 +157,7 @@ const modifyNodeModal = (node: NodeConfig | undefined, modify: boolean) => {
 
                                             if (cNode != undefined) {
                                                 logging.info(node.name == oldNodeName)
-                                                if (node.name == oldNodeName) {
-                                                    message.error('不能与原名相同！')
-                                                    validate = false
-                                                } else {
+                                                if (node.name != oldNodeName) {
                                                     message.error('该名称已被使用！')
                                                     validate = false
                                                 }
@@ -197,8 +192,6 @@ const modifyNodeModal = (node: NodeConfig | undefined, modify: boolean) => {
                                         if (validate) {
                                             try {
                                                 if (modify) {
-                                                    logging.info(oldNodeName)
-                                                    logging.info(JSON.stringify(node))
                                                     await nodeUtil.modifyNode(oldNodeName, node)
                                                     message.success('成功修改节点：' + node.name)
                                                 } else {
@@ -207,8 +200,8 @@ const modifyNodeModal = (node: NodeConfig | undefined, modify: boolean) => {
                                                 }
 
                                                 m.destroy()
-                                                await utils.sleep(3000)
-                                                window.location.reload()
+                                                await utils.sleep(100)
+                                                fetchNodeData()
                                             } catch (e) {
                                                 message.error('发生了错误！(' + e + ')')
                                                 logging.error(e)
@@ -246,49 +239,61 @@ const deleteNodeConfirm = async (node: NodeConfig) => {
     })
 }
 
+const selectNode = async (node: NodeConfig) => {
+    global.setCurrentNode(node)
+    currentNode.value = node
+    message.success('已切换到节点：' + node.name)
+    setTimeout(() => {
+        window.location.reload()
+    }, 2000);
+}
+
 </script>
 
 <template>
-    <n-layout>
-        <h1>所有节点</h1>
-        <n-flex justify="end">
-            <n-button type="primary" @click="modifyNodeModal(undefined, false)">新增</n-button>
-        </n-flex>
-        <n-space justify="center" style="max-width: 100vw;">
-            <n-flex v-if="!isLoading" align="center" class="container">
-                <n-card
-                    v-for="(node, index) in nodesRef" 
-                    :key="index"
-                    :class="node.online ? 'online-node-card' : 'node-card'"
-                    embedded
+    <n-scrollbar style="max-height: 100vh;">
+        <n-layout>
+            <h1>所有节点</h1>
+            <n-flex justify="end">
+                <n-button type="primary" @click="modifyNodeModal(undefined, false)">新增</n-button>
+            </n-flex>
+            <n-space justify="center">
+                <n-flex v-if="!isLoading" align="center" class="container">
+                    <n-card
+                        v-for="(node, index) in nodesRef" 
+                        :key="index"
+                        :class="node.online ? 'online-node-card' : 'node-card'"
+                        embedded
+                    >
+                        <n-flex vertical>
+                            <n-flex justify="space-between">
+                                <n-text style="font-size: 42px;">{{ node.name }}</n-text>
+                                <n-text v-if="node.name == currentNode?.name" style="font-size: 16px;">当前节点</n-text>
+                            </n-flex>
+                            <n-statistic label="主机名" :value="node.host.toString()" />
+                            <n-statistic label="端口" :value="String(node.port)" />
+                        </n-flex>
+                        <template #footer>
+                            <n-flex justify="end">
+                                <n-button type="success" secondary @click="selectNode(node)" :disabled="currentNode?.name == node.name || !node.online">选择</n-button>
+                                <n-button type="info" secondary @click="modifyNodeModal(node, true)">编辑</n-button>
+                                <n-button type="error" secondary @click="deleteNodeConfirm(node)">删除</n-button>
+                            </n-flex>
+                        </template>
+                    </n-card>
+                </n-flex>
+                <n-flex
+                    v-if="isLoading"
+                    justify="center"
+                    align="center"
+                    style="height: 300px;"
                 >
-                    <n-flex vertical>
-                        <n-flex justify="space-between">
-                            <n-text style="font-size: 42px;">{{ node.name }}</n-text>
-                            <n-text v-if="node.name == currentNode.name" style="font-size: 16px;">当前节点</n-text>
-                        </n-flex>
-                        <n-statistic label="主机名" :value="node.host.toString()" />
-                        <n-statistic label="端口" :value="String(node.port)" />
-                    </n-flex>
-                    <template #footer>
-                        <n-flex justify="end">
-                            <n-button type="info" secondary @click="modifyNodeModal(node, true)">编辑</n-button>
-                            <n-button type="error" secondary @click="deleteNodeConfirm(node)">删除</n-button>
-                        </n-flex>
-                    </template>
-                </n-card>
-            </n-flex>
-            <n-flex
-                v-if="isLoading"
-                justify="center"
-                align="center"
-                style="height: 300px;"
-            >
-                <n-spin size="large" />
-                <n-text>加载中...</n-text>
-            </n-flex>
-        </n-space>
-    </n-layout>
+                    <n-spin size="large" />
+                    <n-text>加载中...</n-text>
+                </n-flex>
+            </n-space>
+        </n-layout>
+    </n-scrollbar>
 </template>
 
 <style scoped>
@@ -297,7 +302,7 @@ const deleteNodeConfirm = async (node: NodeConfig) => {
 }
 
 .container {
-    width: 100vw;
+    width: 80vw;
     max-width: 1434px;
 }
 

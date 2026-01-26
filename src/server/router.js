@@ -12,9 +12,9 @@ router.all("*splat", function (req, res, next) {
   const path = req.path;
   const host = req.ip;
 
-  if (host != "127.0.0.1") {
-    res.send("");
-  }
+  // if (host != "127.0.0.1") {
+  //   res.send("");
+  // }
 
   logging.info(`${method.toUpperCase()} - /api${path} ${host}`);
 

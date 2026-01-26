@@ -6,15 +6,17 @@ import { useRouter } from 'vue-router'
 import { AxiosError } from 'axios'
 import HttpRequest from '../common/httpRequest.ts'
 import type ResponseData from '../common/Interface.ts'
-import Logging from '../common/logging.ts'
-import {
-    KeyRound as KeyIcon
-} from 'lucide'
+import { KeyRound as KeyIcon } from 'lucide-vue-next'
+import Utils from '../common/utils.ts'
+import global from '../global'
+import NodeUtil from '../common/node'
 
-
-const logging = new Logging()
+const nodeUtil = new NodeUtil()
 const headers = new Headers()
 const httpRequest = new HttpRequest()
+const utils = new Utils()
+
+global.setCurrentNode(await nodeUtil.getDefaultNode())
 
 headers.append("Content-Type", "application/json")
 headers.append("Accept", "*/*")
@@ -36,20 +38,20 @@ message.warning(
         closable: true
     }
 )
-const loading = buttonLoadingRef
 
 const rules = {
-        username: {
-            required: true,
-            message: '请输入用户名',
-            trigger: ['input', 'blur']
-        },
-        password: {
-            required: true,
-            message: '请输入密码',
-            trigger: ['input', 'blur']
-        }
+    username: {
+        required: true,
+        message: '请输入用户名',
+        trigger: ['input', 'blur']
+    },
+    password: {
+        required: true,
+        message: '请输入密码',
+        trigger: ['input', 'blur']
     }
+}
+
 const handleValidateClick = (e: MouseEvent) => {
     e.preventDefault()
     formRef.value?.validate(async (errors) => {
@@ -60,7 +62,7 @@ const handleValidateClick = (e: MouseEvent) => {
                 const data: ResponseData = response.data
                 if (data.status == 200) {
                     buttonLoadingRef.value = false
-                    logging.debug(document.cookie)
+                    document.cookie = `auth_token=${data.data.token}; path=/`
                     message.info("登录成功！")
                     router.push({ name: 'Dashboard' })
                 } else {
@@ -116,7 +118,7 @@ const handleValidateClick = (e: MouseEvent) => {
                             <n-button
                                 attr-type="button"
                                 @click="handleValidateClick"
-                                :loading="loading"
+                                :loading="buttonLoadingRef"
                             >登录
                             </n-button>
                         </n-form-item>

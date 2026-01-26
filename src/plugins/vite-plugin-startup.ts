@@ -53,7 +53,7 @@ export default function startup(): Plugin {
             }
             const backendConfig = {
               method: 'get',
-              url: `http://127.0.0.1:23792/api/status`,
+              url: `http://${config.getConfig("server.config.host", "127.0.0.1")}:${config.getConfig("server.config.port", 23792)}/api/status`,
               headers: { 
                   'Content-Type': 'application/json', 
                   'Accept': '*/*', 
@@ -81,7 +81,7 @@ export default function startup(): Plugin {
               if (!data.data.has_key) {
                 logging.info("First connect to the backend server, initialization...")
                 
-                const key: String = utils.generateSecureRandomKey(24)
+                const key: string = utils.generateSecureRandomKey(24)
 
                 const reqSetConfig = {
                     method: 'post',
@@ -119,6 +119,7 @@ export default function startup(): Plugin {
                   throw new Error(err)
                 })
               }
+
               logging.info(`Successfully connected to node "${defaultNode.name}"`)
             })
             .catch(function (err) {

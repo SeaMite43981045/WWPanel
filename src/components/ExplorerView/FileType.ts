@@ -9,7 +9,9 @@ import {
   AppWindow as AppIcon,
   FileText as TextDocumentIcon,
   FileArchive as ArchiveIcon,
-  FileQuestionMark as UnknownIcon
+  FileImage as ImageIcon,
+  FileQuestionMark as UnknownIcon,
+  FileMusic as AudioIcon
 } from 'lucide-vue-next'
 
 const fileType: { [key: string]: { name: string, icon: Component } } = {
@@ -72,6 +74,66 @@ const fileType: { [key: string]: { name: string, icon: Component } } = {
   ini: {
     name: "初始化文件",
     icon: TextDocumentIcon
+  },
+  jpg: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  jpeg: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  png: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  gif: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  bmp: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  webp: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  svg: {
+    name: "图像文件",
+    icon: ImageIcon
+  },
+  ico: {
+    name: "图标文件",
+    icon: ImageIcon
+  },
+  mp3: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  wav: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  ogg: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  flac: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  m4a: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  aac: {
+    name: "音频文件",
+    icon: AudioIcon
+  },
+  wma: {
+    name: "音频文件",
+    icon: AudioIcon
   },
   unknown: {
     name: "未知",

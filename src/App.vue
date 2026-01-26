@@ -9,13 +9,15 @@ import Nav from './components/Nav.vue'
 </script>
 
 <template>
-  <n-config-provider :theme="darkTheme">
-    <n-modal-provider>
-      <n-message-provider placement="bottom-right">
-        <Nav></Nav>
-      </n-message-provider>
-    </n-modal-provider>
-  </n-config-provider>
+  <Suspense>
+    <n-config-provider :theme="darkTheme">
+      <n-modal-provider>
+        <n-message-provider placement="bottom-right">
+          <Nav></Nav>
+        </n-message-provider>
+      </n-modal-provider>
+    </n-config-provider>
+  </Suspense>
 </template>
 
 <style>

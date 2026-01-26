@@ -1,23 +1,44 @@
 {
   "server": {
+    "config": {
+      "host": "192.168.124.8",
+      "port": 23792
+    },
     "node": [
       {
         "name": "default",
-        "host": "localhost",
+        "host": "192.168.124.8",
         "port": 23794,
-        "key": "f4c487f0b57861e38ebb77612f2c7cafc03a0de4563626f9"
+        "key": "c4c8a1735f1f560bc7da419456b11ab722d6b222aede8cd5"
       },
       {
-        "name": "Server",
-        "host": "192.168.100.8",
+        "name": "server",
+        "host": "192.168.124.2",
         "port": 23794,
-        "key": "612f2c7cafc03a0de4563626f9f0b57861e38ebb77f4c487"
+        "key": "c4c8a1735f1f560bc7da419456b11ab722d6b222aede8cd5"
+      },
+      {
+        "name": "server2",
+        "host": "192.168.124.20",
+        "port": 23794,
+        "key": "c4c8a1735f1f560bc7da419456b11ab722d6b222aede8cd5"
+      },
+      {
+        "name": "server3",
+        "host": "172.27.2.10",
+        "port": 23794,
+        "key": "c4c8a1735f1f560bc7da419456b11ab722d6b222aede8cd5"
       }
     ],
     "front": {
-      "host": "localhost",
+      "host": "192.168.124.8",
       "port": 23793
+    },
+    "current_node": {
+      "name": "default",
+      "host": "192.168.124.8",
+      "port": 23794,
+      "key": "c4c8a1735f1f560bc7da419456b11ab722d6b222aede8cd5"
     }
-  },
-  "test": "test valule"
+  }
 }

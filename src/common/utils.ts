@@ -1,32 +1,36 @@
 export default class Utils {
-    generateSecureRandomKey(len: number): String {
+    generateSecureRandomKey(len: number): string {
         const array = new Uint8Array(len);
-        if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
-            window.crypto.getRandomValues(array);
-        } else if (typeof globalThis !== 'undefined' && globalThis.crypto && globalThis.crypto.getRandomValues) {
-            globalThis.crypto.getRandomValues(array);
+        
+        if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+            crypto.getRandomValues(array);
         } else {
             throw new Error('Secure random number generation is not supported in this environment.');
         }
-        let hexString = '';
-        for (let i = 0; i < array.length; i++) {
-            hexString += array[i].toString(16).padStart(2, '0');
-        }
-        return hexString;
+        
+        return Array.from(array)
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
     }
 
-    sleep(ms: number) {
+    sleep(ms: number): Promise<void> {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    praseTimeMs(ms: number): string{
+    parseTimeMs(ms: number): string {
         const date = new Date(ms);
-        const Y = date.getFullYear() + '-';
-        const M = (date.getMonth()+1 < 10 ? '0'+(date.getMonth()+1) : date.getMonth()+1) + '-';
-        const D = date.getDate() + ' ';
-        const h = date.getHours() + ':';
-        const m = date.getMinutes() + ':';
-        const s = date.getSeconds();
-        return Y + M + D + h + m + s
+        return date.toISOString().replace('T', ' ').substring(0, 19);
+    }
+
+    getCookie(name: string) {
+        const cookies = document.cookie.split('; ')
+        for (const cookie of cookies) {
+            if (cookie.split('=').length < 2) continue
+            const [key, value] = cookie.split('=')
+            if (key === name) {
+            return decodeURIComponent(value)
+            }
+        }
+        return null
     }
 }

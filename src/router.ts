@@ -8,6 +8,9 @@ import Logging from './common/logging'
 import Cookie from 'js-cookie'
 import ExplorerView from './views/ExplorerView.vue'
 import NodeView from './views/NodeView.vue'
+import SystemMonitorView from './views/SystemMonitorView.vue'
+import DeployView from './views/DeployView.vue'
+import EnvManagerView from './views/EnvManagerView.vue'
 
 const logging: Logging = new Logging()
 const allowedNames: Array<string> = ['Login', 'Register']
@@ -25,6 +28,15 @@ const router = createRouter({
       component: HomeView,
       meta: {
         title: "仪表盘",
+        requireLogin: true
+      }
+    },
+    {
+      path: '/system-monitor',
+      name: 'SystemMonitor',
+      component: SystemMonitorView,
+      meta: {
+        title: "系统监控",
         requireLogin: true
       }
     },
@@ -65,6 +77,49 @@ const router = createRouter({
       }
     },
     {
+      path: '/deploy',
+      name: 'Deploy',
+      component: DeployView,
+      meta: {
+        title: "部署",
+        requireLogin: true
+      }
+    },
+    {
+      name: "EnvManager",
+      path: "/deploy/:env",
+      component: EnvManagerView,
+      meta: {
+        title: "部署",
+        requireLogin: true
+      }
+    },
+    {
+      name: 'Settings',
+      path: '/settings',
+      children: [
+        {
+          name: 'AccountSettings',
+          path: 'account',
+          component: E404Page,
+          meta: {
+            title: "账户设置",
+            requireLogin: true
+          }
+        },
+        {
+          name: 'GeneralSettings',
+          path: 'general',
+          component: E404Page,
+          meta: {
+            title: "通用设置",
+            requireLogin: true
+          }
+        }
+      ]
+    },
+    {
+      name: 'E404Page',
       path: '/:pathMatch(.*)*',
       component: E404Page,
       meta: {
@@ -77,7 +132,7 @@ const router = createRouter({
 
 router.beforeEach((to, _from, next) => {
   if (to.path === '/logout') {
-    Cookie.remove('uuid');
+    Cookie.remove('auth_token');
     logging.debug('User logged out');
     return next({ name: 'Login' });
   }
@@ -85,7 +140,7 @@ router.beforeEach((to, _from, next) => {
   const pageTitle = to.meta.title as string || 'Unknown Page';
   document.title = `WWPanel - ${pageTitle}`;
 
-  const uuid = Cookie.get('uuid');
+  const uuid = Cookie.get('auth_token');
   const requiresAuth = to.meta.requireLogin as boolean ?? true;
 
   if (!uuid) {

@@ -17,6 +17,14 @@ export interface NodeConfig {
     key: string
 }
 
+export interface UserUpdates {
+  username?: string;
+  password?: string;
+  email?: string;
+  priority?: number;
+  enable?: 0 | 1;
+}
+
 export interface SystemHardwareResponse {
     status: number,
     message: string,
@@ -47,6 +55,132 @@ export interface SystemHardwareResponse {
                 percent: number
             }
         }
+    }
+}
+
+export interface SystemMemoryLayoutResponse {
+    status: number,
+    message: string,
+    data: {
+        memory_number: number,
+        memory_layout: [
+            {
+                size: number,
+                bank: string,
+                type: string,
+                ecc: boolean,
+                clockSpeed: number,
+                formFactor: string,
+                manufacturer: string,
+                partNum: string,
+                serialNum: string,
+                voltageConfigured: number,
+                voltageMin: number,
+                voltageMax: number
+            }
+        ]
+    }
+}
+
+export interface SystemCpuResponse {
+    status: number,
+    message: string,
+    data: {
+        amount: number,
+        cpu: {
+            manufacturer: string,
+            brand: string,
+            vendor: string,
+            family: string,
+            model: string,
+            stepping: string,
+            revision: string,
+            voltage: string,
+            speed: number,
+            speedMin: number,
+            speedMax: number,
+            governor: string,
+            cores: number,
+            physicalCores: number,
+            performanceCores: number,
+            efficiencyCores: number,
+            processors: number,
+            socket: string,
+            flags: string,
+            virtualization: boolean,
+            cache: {
+                l1d: number,
+                l1i: number,
+                l2: number,
+                l3: number
+            }
+        }
+    }
+}
+
+export interface SystemGpuResponse {
+    status: number,
+    message: string,
+    data: {
+        controllers: [
+            {
+                vendor: string,
+                model: string,
+                bus: string,
+                vram: number,
+                vramDynamic: boolean,
+                subDeviceId: string
+            }
+        ],
+        displays: [
+            {
+                vendor: string,
+                model: string,
+                deviceName: string,
+                main: boolean,
+                builtin: boolean,
+                connection: string,
+                resolutionX: number,
+                resolutionY: number,
+                sizeX: number,
+                sizeY: number,
+                pixelDepth: number,
+                currentResX: number,
+                currentResY: number,
+                positionX: number,
+                positionY: number,
+                currentRefreshRate: number
+            }
+        ]
+    }
+}
+
+export interface SystemDiskLayoutResponse {
+    status: number,
+    message: string,
+    data: {
+        disk_number: number,
+        disk_layout: [
+            {
+                device: string,
+                type: string,
+                name: string,
+                vendor: string,
+                size: number,
+                bytesPerSector: number,
+                totalCylinders: number,
+                totalHeads: number,
+                totalSectors: number,
+                totalTracks: number,
+                tracksPerCylinder: number,
+                sectorsPerTrack: number,
+                firmwareRevision: string,
+                serialNum: string,
+                interfaceType: string,
+                smartStatus: string,
+                temperature: null | number
+            }
+        ]
     }
 }
 

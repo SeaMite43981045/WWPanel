@@ -9,8 +9,9 @@ import {
   Folders as ExplorerIcon,
   Server as NodeIcon,
   Blocks as DeployIcon,
-  // Bolt as SettingIcon,
-  Activity as ActivityIcon
+  Bolt as SettingIcon,
+  Activity as ActivityIcon,
+  User
 } from 'lucide-vue-next'
 
 function renderIcon(icon: Component) {
@@ -82,38 +83,27 @@ const menuOptions: MenuOption[] = [
     ),
     key: 'node',
     icon: renderIcon(NodeIcon)
-  } //,
-  // {
-  //   label: '设置',
-  //   key: 'settings',
-  //   icon: renderIcon(SettingIcon),
-  //   children: [
-  //     {
-  //       label: () => h(
-  //         RouterLink,
-  //         {
-  //           to: {
-  //             name: 'GeneralSettings'
-  //           }
-  //         },
-  //         {default: () => '通用'}
-  //       ),
-  //       key: 'generalSettings',
-  //     },
-  //     {
-  //       label: () => h(
-  //         RouterLink,
-  //         {
-  //           to: {
-  //             name: 'AccountSettings'
-  //           }
-  //         },
-  //         {default: () => '账户'}
-  //       ),
-  //       key: 'accountSettings',
-  //     }
-  //   ]
-  // }
+  },
+  {
+    label: '设置',
+    key: 'settings',
+    icon: renderIcon(SettingIcon),
+    children: [
+      {
+        label: () => h(
+          RouterLink,
+          {
+            to: {
+              name: 'AccountSettings'
+            }
+          },
+          {default: () => '用户管理'}
+        ),
+        icon: renderIcon(User),
+        key: 'accountSettings',
+      }
+    ]
+  }
 ]
 
 const menuTitleRef = ref('logo')

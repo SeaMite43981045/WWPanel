@@ -1,7 +1,7 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios"
 import Utils from "./utils"
-import global, { currentNode } from "../global"
-import type { NodeConfig } from "./Interface"
+import global from "../global"
+import type { NodeConfig, UserUpdates } from "./Interface"
 
 const utils: Utils = new Utils()
 
@@ -46,6 +46,8 @@ export default class HttpRequest {
         return this._makeRequest('node/access-test', 'get')
     }
 
+    // Auth related APIs
+
     async login(username: string, password: string): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('auth/login', 'post', {
             username,
@@ -61,8 +63,140 @@ export default class HttpRequest {
         }, false)
     }
 
+    // User related APIs
+
+    async checkPermission(priority: number): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/check-permission', 'post', {
+            priority
+        })
+    }
+    
+    async checkUrlPermission(url: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/check-url-permission', 'post', {
+            url
+        })
+    }
+
+    async getUserByUuid(uuid: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-by-uuid', 'post', {
+            uuid: uuid
+        })
+    }
+    
+    async getUserById(id: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-by-id', 'post', {
+            id: id
+        })
+    }
+    
+    async getUserByName(name: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-by-name', 'post', {
+            name: name
+        })
+    }
+    
+    async getUserByEmail(email: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-by-email', 'post', {
+            email: email
+        })
+    }
+
+    async getAllUsers(limit: number = 100, offset: number = 0): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-all-users', 'post', {
+            limit,
+            offset
+        })
+    }
+    
+    async addUser(username: string, password: string, email: string, enable: boolean, priority: number): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/add-user', 'post', {
+            username,
+            password,
+            email,
+            enable,
+            priority
+        })
+    }
+
+    async updateUser(id: string, updates: UserUpdates): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/update-user', 'post', {
+            id,
+            updates
+        })
+    }
+
+    async deleteUser(id: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/delete-user', 'post', {
+            id
+        })
+    }
+
+    async enableUser(id: string, enable: number): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/enable-user', 'post', {
+            id,
+            enable
+        })
+    }
+
+    async validateUser(username: string, password: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/validate-user', 'post', {
+            username,
+            password
+        })
+    }
+
+    async checkPassword(username: string, password: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/check-password', 'post', {
+            username,
+            password
+        })
+    }
+
+    async getUserStats(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-user-stats', 'get')
+    }
+
+    async updateUserPassword(id: string, password: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/update-user-password', 'post', {
+            id,
+            password
+        })
+    }
+
+    async updateUserEmail(id: string, email: string): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/update-user-email', 'post', {
+            id,
+            email
+        })
+    }
+
+    async updateUserPriority(id: string, priority: number): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/update-user-priority', 'post', {
+            id,
+            priority
+        })
+    }
+
+    // System related APIs
+
     async getHardware(): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('system/hardware', 'get')
+    }
+
+    async getMemoryLayout(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('system/memory-layout', 'get')
+    }
+
+    async getDiskLayout(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('system/disk-layout', 'get')
+    }
+
+    async getCpu(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('system/cpu', 'get')
+    }
+
+    async getGraphics(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('system/graphics', 'get')
     }
 
     async getSystemInfo(): Promise<AxiosResponse<any, any>> {
@@ -72,6 +206,8 @@ export default class HttpRequest {
     async getNetworkStats(): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('system/network', 'get')
     }
+
+    // File related APIs
 
     async getDiskProperties(): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('file/get-disk-properties', 'get')
@@ -132,6 +268,8 @@ export default class HttpRequest {
             filePath: filePath
         })
     }
+
+    // Deployment related APIs
 
     async getEnvVersion(env: string): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('deploy/get-env-version', 'post', {

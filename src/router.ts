@@ -11,6 +11,8 @@ import NodeView from './views/NodeView.vue'
 import SystemMonitorView from './views/SystemMonitorView.vue'
 import DeployView from './views/DeployView.vue'
 import EnvManagerView from './views/EnvManagerView.vue'
+import AccountManageView from './views/AccountManageView.vue'
+import E403Page from './views/Error/E403Page.vue'
 
 const logging: Logging = new Logging()
 const allowedNames: Array<string> = ['Login', 'Register']
@@ -101,22 +103,22 @@ const router = createRouter({
         {
           name: 'AccountSettings',
           path: 'account',
-          component: E404Page,
+          component: AccountManageView,
           meta: {
-            title: "账户设置",
-            requireLogin: true
-          }
-        },
-        {
-          name: 'GeneralSettings',
-          path: 'general',
-          component: E404Page,
-          meta: {
-            title: "通用设置",
+            title: "用户管理",
             requireLogin: true
           }
         }
       ]
+    },
+    {
+      name: 'E403Page',
+      path: '/403',
+      component: E403Page,
+      meta: {
+        title: "权限不足",
+        requireLogin: true
+      }
     },
     {
       name: 'E404Page',

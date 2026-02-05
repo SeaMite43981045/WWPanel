@@ -118,7 +118,7 @@ const chartOption = computed(() => {
           },
           xAxis: {
             type: 'category',
-            data: Array.from({ length: txBytesArray.value.length }, (_, i) => `T-${i}`),
+            data: Array.from({ length: txBytesArray.value.length }, (_, _i) => ''),
             axisLine: {
               lineStyle: {
                 color: 'rgba(255, 255, 255, 0.3)'

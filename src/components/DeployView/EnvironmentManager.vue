@@ -46,7 +46,6 @@ import {
     List,
     CheckSquare,
     AlertCircle,
-    HardDrive,
     Package,
     FileText,
     Globe,
@@ -162,6 +161,7 @@ const switchDownloadFail = () => {
     downloadProgress.value = 100
     downloadProgressStatus.value = "error"
     downloadProgressProcessing.value = false
+    downloadSpinVisible.value = false
 }
 
 const switchDownloadComplete = async () => {
@@ -228,6 +228,8 @@ const startFreshDownloadProgress = () => {
 
         currentDownload.value = download
         downloadProgress.value = download.progress
+        downloadProgressStatus.value = 'info'
+        deployStepsStatus.value = 'process'
         downloadSpinVisible.value = true
 
         if (download.status !== "pending") {
@@ -325,18 +327,6 @@ const enabledEasyOptionsCount = computed(() => {
 
 const enabledCustomOptionsCount = computed(() => {
     return Object.values(installCustomOptionsValues.value).filter(v => v.enable).length
-})
-
-const optionTypeStats = computed(() => {
-    const stats = { Input: 0, Radio: 0, FileSelector: 0 }
-    if (installOptionsData.value?.default) {
-        installOptionsData.value.default.forEach(option => {
-            if (stats.hasOwnProperty(option.type)) {
-                stats[option.type as keyof typeof stats]++
-            }
-        })
-    }
-    return stats
 })
 
 const prepareDownload = async () => {

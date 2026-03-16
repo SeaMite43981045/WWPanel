@@ -12,37 +12,42 @@ import Utils from '../common/utils.ts'
 const logging: Logging = new Logging()
 const config: LocalConfig = new LocalConfig()
 const utils: Utils = new Utils()
-
-logging.setListenedLevel(LoggingLevel.debug)
-
-const nodes: Array<NodeConfig> = config.getConfig("server.node");
+        
 let defaultNode: NodeConfig;
 
-
-if (!nodes) {
-  defaultNode = {
-    name: "default",
-    host: "localhost",
-    port: 23794,
-    key: ""
-  }
-} else {
-  for (let i = 0; i < nodes.length; i++) {
-    const node = nodes[i];
-    if (node["name"] == "default") {
-      defaultNode = node
-    }
-  }
-}
+logging.setListenedLevel(LoggingLevel.debug)
 
 export default function startup(): Plugin {
     return {
         name: 'startup',
         configureServer(server) {
+          
+
+        const nodes: Array<NodeConfig> = config.getConfig("server.node");
+
+
+        if (!nodes) {
+          defaultNode = {
+            name: "default",
+            host: "localhost",
+            port: 23794,
+            key: ""
+          }
+          logging.info(1)
+        } else {
+          for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            if (node["name"] == "default") {
+              defaultNode = node
+            }
+          }
+        }
+
           server.config.server.host = config.getConfig("server.front.host", "localhost")
           server.config.server.port = config.getConfig("server.front.port", 23793)
 
           server.httpServer?.once('listening', () => {
+            logging.info(defaultNode.key)
             const reqStatusConfig = {
               method: 'get',
               url: `http://${defaultNode.host}:${defaultNode.port}/api/node/status`,
@@ -100,7 +105,7 @@ export default function startup(): Plugin {
                   const setData: ResponseData = response.data
 
                   if (setData.status == 200) {
-                    logging.info("The backend server is initialized")
+                    logging.info("The node server is initialized")
                     const nodes: Array<NodeConfig> = config.getConfig("server.node")
                     for (let i = 0; i < nodes.length; i++) {
                       const node = nodes[i];
@@ -123,9 +128,8 @@ export default function startup(): Plugin {
               logging.info(`Successfully connected to node "${defaultNode.name}"`)
             })
             .catch(function (err) {
-              logging.error(err)
               logging.fatal("Failed to connected the node server!")
-              server.close()
+              throw new Error(err)
             })
           })
         }

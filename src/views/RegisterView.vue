@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import type { FormInst } from 'naive-ui'
-import { useMessage } from 'naive-ui'
+import {
+    useMessage,
+    NForm,
+    NFormItem,
+    NIcon,
+    NCard,
+    NInput,
+    NFlex,
+    NButton
+} from 'naive-ui'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { AxiosError } from 'axios'
@@ -8,7 +17,7 @@ import type ResponseData from '../common/Interface.ts'
 import HttpRequest from '../common/httpRequest.ts'
 import {
     KeyRound as KeyIcon
-} from 'lucide'
+} from 'lucide-vue-next'
 
 const headers = new Headers()
 const httpRequest = new HttpRequest()
@@ -71,6 +80,9 @@ const handleValidateClick = (e: MouseEvent) => {
                     buttonLoadingRef.value = false
                     message.error("节点服务器密钥出错!")
                 } else if (error.status == 400) {
+                    buttonLoadingRef.value = false
+                    message.error(data.data.errors.general)
+                } else if (error.status === 403) {
                     buttonLoadingRef.value = false
                     message.error(data.data.errors.general)
                 } else if (error.status == 500) {

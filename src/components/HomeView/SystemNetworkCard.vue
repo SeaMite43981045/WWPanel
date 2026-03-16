@@ -23,7 +23,6 @@ import {
 } from 'echarts/components'
 import VChart from 'vue-echarts'
 
-// 注册必要的ECharts组件
 use([
   CanvasRenderer,
   LineChart,
@@ -74,7 +73,12 @@ const fetchNetworkStats = async () => {
     }
 
     fetchNetworkStatus.value = 'success'
-  } catch (error) {
+  } catch (error: any) {
+    if (error.status === 403) {
+      message.error(error.response.data.data.error || "权限不足，无法获取网络信息！")
+      router.push({ name: 'E403Page' })
+      return
+    }
     logging.error('Failed to fetch network data: ' + error)
     message.error("获取信息异常，请重新登录！")
     fetchNetworkStatus.value = 'error'

@@ -1,5 +1,100 @@
-# Vue 3 + TypeScript + Vite
+# WWPanel 远程管理助手 · 使用手册
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+**WWPanel** 是一款专为分布式环境设计的集约化管理工具。通过统一的 Web 界面，实现跨地域、多节点服务器集群的无缝管理，为您提供近乎本地化操作的流畅体验。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+---
+
+## 第一步：环境准备与部署
+
+### 1. 运行环境要求
+
+* **Node.js**: 版本需 $\ge$ `v22.15.0`。
+* **操作系统**: Windows (需执行 `.exe` 文件)。
+
+### 2. 安装步骤
+
+1. **解压软件包**: 解压 `wwpanel-emb.zip`，提取并分别解压其中的 `wwpanel-front-emb.zip` (前端面板) 与 `wwpanel-node-emb.zip` (节点服务)。
+2. **启动后端节点**: 进入 `wwpanel-node-emb` 目录，运行 `run.exe`。
+3. **启动前端面板**: 进入 `wwpanel-front-emb` 目录，运行 `run.exe`。
+
+> **提示**: 首次启动时，程序会自动检测并安装必要的 Node.js 依赖库，请确保网络畅通。
+
+---
+
+## 第二步：账户初始化
+
+### 1. 注册管理员
+
+首次部署完成后，请立即访问：`http://localhost:23793/register`。
+
+* **注**: 第一个完成注册的用户将自动获得 **管理员权限**。
+
+### 2. 权限管控 (可选)
+
+若需调整后续用户的注册权限，请编辑节点服务器的 `config.json`：
+
+```json
+"auth": {
+    "enable": true,         // 是否允许新用户注册
+    "default_priority": 0   // 初始权限: 0-游客, 1-普通用户, 2-操作员, 3-管理员
+}
+
+```
+
+---
+
+## 第三步：节点集群配置
+
+要实现远程管理，需完成前端面板与节点服务器的双向授权。
+
+### 1. 获取节点密钥 (API Key)
+
+在节点服务器的 `config.json` 中获取 48 位随机密钥：
+
+* **初次连接**: 若 `api_key` 为空，前端首次尝试连接时会自动生成。
+* **手动配置**: 您也可以手动输入一个 48 位的随机字符串。
+
+### 2. 在面板中新增节点
+
+在 Web 界面点击 **[新增]**，填写以下信息：
+
+* **名称**: 自定义节点标识。
+* **主机名**: 目标服务器的 IP 或域名。
+* **端口**: 节点监听端口 (默认 `23794`)。
+* **密钥**: 填入上方获取的 48 位 `api_key`。
+
+### 3. 配置反向白名单 (必做)
+
+为了安全，您必须在节点服务器的 `config.json` 中将前端面板地址加入 `server.front` 允许列表中：
+
+```json
+"server": {
+    "front": [
+        "http://localhost:23793", 
+        "https://你的面板地址" 
+    ]
+}
+
+```
+
+---
+
+## 配置文件详解
+
+### 1. 前端面板 (`wwpanel-front-emb/config.json`)
+
+| 字段 | 说明 |
+| --- | --- |
+| `server.config` | 面板后端服务的监听地址与端口 |
+| `server.node` | 已保存的远程节点服务器列表 |
+| `server.front` | Web 端页面的访问地址 |
+
+### 2. 节点服务器 (`wwpanel-node-emb/config.json`)
+
+| 字段 | 说明 |
+| --- | --- |
+| `server.front` | **白名单**: 允许连接此节点的前端面板 URL 列表 |
+| `server.back` | 本节点服务的监听配置 |
+| `api_key` | 通讯校验密钥 (48位) |
+
+---

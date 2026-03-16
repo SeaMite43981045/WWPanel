@@ -2,11 +2,7 @@ import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios"
 import Utils from "./utils"
 import global from "../global"
 import type { NodeConfig, UserUpdates } from "./Interface"
-
-const utils: Utils = new Utils()
-
-const node: NodeConfig = global.getCurrentNode()
-const baseUrl: string = `http://${node?.host}:${node?.port}/api/`
+import Logging from "./logging"
 
 export default class HttpRequest {
     private async _makeRequest(
@@ -16,9 +12,15 @@ export default class HttpRequest {
         needUserUUID: boolean = true,
         responseType?: 'blob'
     ): Promise<AxiosResponse<any, any>> {
+        const utils: Utils = new Utils()
+        const node: NodeConfig = global.getCurrentNode()
+        const baseUrl: string = `http://${node?.host}:${node?.port}/api/`
+
         const cookie = utils.getCookie('auth_token')
         const url: string = baseUrl + endpoint
         const key: string = node?.key || ''
+
+        // new Logging().info(key)
 
         const headers: Record<string, string> = {
             'Content-Type': 'application/json',
@@ -64,6 +66,10 @@ export default class HttpRequest {
     }
 
     // User related APIs
+
+    async getCurrentUserInfo(): Promise<AxiosResponse<any, any>> {
+        return this._makeRequest('user/get-current-user-info', 'get')
+    }
 
     async checkPermission(priority: number): Promise<AxiosResponse<any, any>> {
         return this._makeRequest('user/check-permission', 'post', {

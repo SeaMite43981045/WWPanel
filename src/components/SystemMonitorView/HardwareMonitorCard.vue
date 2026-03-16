@@ -90,8 +90,12 @@ const fetchHardwareoad = async () => {
 
             fetchStatus.value = 'success'
         }
-    } catch (error) {
-        logging.error('Failed to fetch hardware data: ' + error)
+    } catch (error: any) {
+        if (error.status === 403) {
+            message.error(error.response.data.data.error)
+            router.push({ name: 'E403Page' })
+            return
+        }
         message.error('获取硬件信息失败')
         fetchStatus.value = 'error'
         router.push({ path: '/logout' })
@@ -104,7 +108,12 @@ const fetchMemoryLayout = async () => {
     try {
         const res = await httpRequest.getMemoryLayout()
         memoryLayoutData.value = res.data
-    } catch (error) {
+    } catch (error: any) {
+        if (error.status === 403) {
+            message.error(error.response.data.data.error)
+            router.push({ name: 'E403Page' })
+            return
+        }
         logging.error("Failed to fetch memory layout data: " + error)
         message.error("获取内存布局失败")
         router.push({ path: '/logout' })
@@ -115,7 +124,12 @@ const fetchCpu = async () => {
     try {
         const res = await httpRequest.getCpu()
         cpuData.value = res.data
-    } catch (error) {
+    } catch (error: any) {
+        if (error.status === 403) {
+            message.error(error.response.data.data.error)
+            router.push({ name: 'E403Page' })
+            return
+        }
         logging.error("Failed to fetch cpu data: " + error)
         message.error("获取CPU信息失败")
         router.push({ path: '/logout' })
@@ -126,7 +140,12 @@ const fetchGpu = async () => {
     try {
         const res = await httpRequest.getGraphics()
         gpuData.value = res.data
-    } catch (error) {
+    } catch (error: any) {
+        if (error.status === 403) {
+            message.error(error.response.data.data.error)
+            router.push({ name: 'E403Page' })
+            return
+        }
         logging.error("Failed to fetch gpu data: " + error)
         message.error("获取GPU信息失败")
         router.push({ path: '/logout' })
@@ -137,7 +156,12 @@ const fetchDiskLayout = async () => {
     try {
         const res = await httpRequest.getDiskLayout()
         diskLayoutData.value = res.data
-    } catch (error) {
+    } catch (error: any) {
+        if (error.status === 403) {
+            message.error(error.response.data.data.error)
+            router.push({ name: 'E403Page' })
+            return
+        }
         logging.error("Failed to fetch disk layout data: " + error)
         message.error("获取磁盘布局失败")
         router.push({ path: '/logout' })

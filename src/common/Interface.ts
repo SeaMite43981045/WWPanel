@@ -25,6 +25,47 @@ export interface UserUpdates {
   enable?: 0 | 1;
 }
 
+export interface AllUsersResponse {
+    status: number,
+    message: string,
+    data: {
+        users: [
+            {
+                id: number,
+                username: string,
+                uuid: string,
+                priority: number,
+                email: string,
+                enable: number,
+                created_at: string
+            }
+        ],
+        pagination: {
+            total: number,
+            enabled: number,
+            limit: number,
+            offset: number
+        }
+    }
+}
+
+export interface AllUser {
+    id: number,
+    username: string,
+    uuid: string,
+    priority: number,
+    email: string,
+    enable: number,
+    created_at: string
+}
+
+export interface AllUsersPagination {
+    total: number,
+    enabled: number,
+    limit: number,
+    offset: number
+}
+
 export interface SystemHardwareResponse {
     status: number,
     message: string,

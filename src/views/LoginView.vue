@@ -7,14 +7,12 @@ import { AxiosError } from 'axios'
 import HttpRequest from '../common/httpRequest.ts'
 import type ResponseData from '../common/Interface.ts'
 import { KeyRound as KeyIcon } from 'lucide-vue-next'
-import Utils from '../common/utils.ts'
 import global from '../global'
 import NodeUtil from '../common/node'
 
 const nodeUtil = new NodeUtil()
 const headers = new Headers()
 const httpRequest = new HttpRequest()
-const utils = new Utils()
 
 global.setCurrentNode(await nodeUtil.getDefaultNode())
 

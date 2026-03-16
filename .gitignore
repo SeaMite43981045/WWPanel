@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 db.sqlite
+node
+run.bat
+run-backend.bat
+run-front-end.bat
+*.zip

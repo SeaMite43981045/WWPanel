@@ -22,11 +22,13 @@ import Logging from '../../common/logging'
 import type { 
   SystemInfoResponse 
 } from '../../common/Interface'
+import { useRouter } from 'vue-router'
 
 
 const httpRequest = new HttpRequest()
 const logging = new Logging()
 const message = useMessage()
+const router = useRouter()
 
 const pollingUpdateUptimeIntervalId = ref<NodeJS.Timeout | null>(null)
 
@@ -60,7 +62,12 @@ const fetchSystemInfo = async () => {
     const response = await httpRequest.getSystemInfo()
     systemInfoData.value = response.data
     uptimeInSeconds.value = systemInfoData.value?.data.info.uptime || 0
-  } catch (error) {
+  } catch (error: any) {
+    if (error.status === 403) {
+      message.error(error.response.data.data.errors.general || "权限不足，无法获取系统信息！")
+      router.push({ name: 'E403Page' })
+      return
+    }
     logging.error('Failed to fetch system info: ' + error)
     message.error("获取系统信息失败")
   }

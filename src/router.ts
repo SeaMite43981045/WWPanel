@@ -1,11 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import Logging from './common/logging'
+import Cookie from 'js-cookie'
+import HttpRequest from './common/httpRequest'
+
 import HomeView from './views/HomeView.vue'
 import LoginView from './views/LoginView.vue'
 import E404Page from './views/Error/E404Page.vue'
 import RegisterView from './views/RegisterView.vue'
-
-import Logging from './common/logging'
-import Cookie from 'js-cookie'
 import ExplorerView from './views/ExplorerView.vue'
 import NodeView from './views/NodeView.vue'
 import SystemMonitorView from './views/SystemMonitorView.vue'
@@ -15,7 +16,15 @@ import AccountManageView from './views/AccountManageView.vue'
 import E403Page from './views/Error/E403Page.vue'
 
 const logging: Logging = new Logging()
-const allowedNames: Array<string> = ['Login', 'Register']
+const httpRequest: HttpRequest = new HttpRequest()
+const authNames: Array<string> = ['Login', 'Register']
+
+const PermissionLevel = {
+  GUEST: 0,
+  NORMAL: 1,
+  OPERATOR: 2,
+  ADMINISTRATOR: 3
+}
 
 const router = createRouter({
   history: createWebHistory(),
@@ -30,7 +39,8 @@ const router = createRouter({
       component: HomeView,
       meta: {
         title: "仪表盘",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.NORMAL
       }
     },
     {
@@ -39,7 +49,8 @@ const router = createRouter({
       component: SystemMonitorView,
       meta: {
         title: "系统监控",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.NORMAL
       }
     },
     {
@@ -48,7 +59,8 @@ const router = createRouter({
       component: ExplorerView,
       meta: {
         title: "资源管理器",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.NORMAL
       }
     },
     {
@@ -57,7 +69,8 @@ const router = createRouter({
       component: NodeView,
       meta: {
         title: "节点管理",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.OPERATOR
       }
     },
     {
@@ -66,7 +79,8 @@ const router = createRouter({
       component: LoginView,
       meta: {
         title: "登录",
-        requireLogin: false
+        requireLogin: false,
+        priority: PermissionLevel.GUEST
       }
     },
     {
@@ -75,7 +89,8 @@ const router = createRouter({
       component: RegisterView,
       meta: {
         title: "注册",
-        requireLogin: false
+        requireLogin: false,
+        priority: PermissionLevel.GUEST
       }
     },
     {
@@ -84,7 +99,8 @@ const router = createRouter({
       component: DeployView,
       meta: {
         title: "部署",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.NORMAL
       }
     },
     {
@@ -93,7 +109,8 @@ const router = createRouter({
       component: EnvManagerView,
       meta: {
         title: "部署",
-        requireLogin: true
+        requireLogin: true,
+        priority: PermissionLevel.NORMAL
       }
     },
     {
@@ -106,7 +123,8 @@ const router = createRouter({
           component: AccountManageView,
           meta: {
             title: "用户管理",
-            requireLogin: true
+            requireLogin: true,
+            priority: PermissionLevel.ADMINISTRATOR
           }
         }
       ]
@@ -117,7 +135,8 @@ const router = createRouter({
       component: E403Page,
       meta: {
         title: "权限不足",
-        requireLogin: true
+        requireLogin: false,
+        priority: PermissionLevel.GUEST
       }
     },
     {
@@ -126,11 +145,16 @@ const router = createRouter({
       component: E404Page,
       meta: {
         title: "页面不存在",
-        requireLogin: true
+        requireLogin: false,
+        priority: PermissionLevel.GUEST
       }
     }
   ]
-});
+})
+
+function clearAuthInfo() {
+  Cookie.remove('auth_token')
+}
 
 router.beforeEach((to, _from, next) => {
   if (to.path === '/logout') {
@@ -152,11 +176,11 @@ router.beforeEach((to, _from, next) => {
     return next({ name: 'Login' });
   } 
   else {
-    if (!requiresAuth && allowedNames.includes(to.name as string)) {
+    if (!requiresAuth && authNames.includes(to.name as string)) {
       return next({ name: 'Dashboard' });
     }
     return next();
   }
 });
 
-export default router;
+export default router

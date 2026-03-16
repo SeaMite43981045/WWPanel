@@ -68,7 +68,12 @@ const fetchHardwareData = async () => {
     }
     
     fetchHardwareStatus.value = 'success'
-  } catch (error) {
+  } catch (error: any) {
+    if (error.status === 403) {
+      message.error(error.response.data.data.errors.general || "权限不足，无法获取硬件信息！")
+      router.push({ name: 'E403Page' })
+      return
+    }
     logging.error('Failed to fetch hardware data: ' + error)
     message.error("获取信息异常，请重新登录！")
     fetchHardwareStatus.value = 'error'
